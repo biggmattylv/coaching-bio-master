@@ -4,63 +4,80 @@
         "city": "Las Vegas",
         "state": "NV",
         "sport": "Baseball",
-        "link": "matthew-evans-card.html"
+        "link": "matthew-evans-card.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Coach Mike Johnson",
         "city": "Las Vegas",
         "state": "NV",
         "sport": "Baseball",
-        "link": "coach-mike-johnson.html"
+        "link": "coach-mike-johnson.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Charles Card",
         "city": "Las Vegas",
         "state": "NV",
         "sport": "Baseball",
-        "link": "charles-card-bomb-squad.html"
+        "link": "charles-card-bomb-squad.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Jackie Robinson",
         "city": "Brooklyn",
         "state": "NY",
         "sport": "Baseball",
-        "link": "jackie-robinson.html"
+        "link": "jackie-robinson.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Sandy Koufax",
         "city": "Los Angeles",
         "state": "CA",
         "sport": "Baseball",
-        "link": "sandy-koufax.html"
+        "link": "sandy-koufax.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Fernando Valenzuela",
         "city": "Los Angeles",
         "state": "CA",
         "sport": "Baseball",
-        "link": "fernando-valenzuela.html"
+        "link": "fernando-valenzuela.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Miguel Gomez",
         "city": "Las Vegas",
         "state": "NV",
         "sport": "Baseball",
-        "link": "miguel-gomez.html"
+        "link": "miguel-gomez.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Josh Gomez",
         "city": "Las Vegas",
         "state": "NV",
         "sport": "Baseball",
-        "link": "josh-gomez.html"
+        "link": "josh-gomez.html",
+        "venmo_id": "",
+        "zelle_id": ""
     },
     {
         "name": "Max Muncy",
-        "sport": "Baseball",
         "city": "Los Angeles",
-        "type": "Coach",
-        "status": "Live",
-        "card_url": "/max-muncy.html"
+        "state": "",
+        "sport": "Baseball",
+        "link": "",
+        "venmo_id": "",
+        "zelle_id": ""
     }
 ]

@@ -13,6 +13,7 @@
     "last_contact": "2026-04-19T21:25:38.991576",
     "customizations_requested": [],
     "upgrade_offered": false,
-    "upgrade_date": null
+    "upgrade_date": null,
+    "alert_sent": true
   }
 ]
