@@ -3,6 +3,7 @@ headers = []
 redirects = []
 
 [build]
+command = "python scripts/generate_coach_cards.py"
 publish = "dist"
 
 [build.environment]
