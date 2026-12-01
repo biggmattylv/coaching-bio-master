@@ -1,7 +1,7 @@
 import json
 import os
 import time
-from hermes_tools import terminal
+from hermes_tools import terminal, write_file, read_file
 
 COACHES_JSON_PATH = '/home/sophie-msvegas/coaching-bio-master/dist/coaches.json'
 TEMPLATE_PATH = '/home/sophie-msvegas/coaching-bio-master/templates/coach_card_base.html'
@@ -130,9 +130,24 @@ def generate_coach_cards():
         generated_html = generated_html.replace('{{google_calendar_link}}', google_calendar_html)
 
         output_filename = os.path.join(OUTPUT_DIR, f'{coach_link_base}.html')
-        with open(output_filename, 'w') as f:
-            f.write(generated_html)
+        write_file(path=output_filename, content=generated_html)
         print(f'Generated: {output_filename}')
+
+    # Generate the main index.html
+    INDEX_TEMPLATE_PATH = '/home/sophie-msvegas/coaching-bio-master/templates/index_base.html'
+    with open(INDEX_TEMPLATE_PATH, 'r') as f:
+        index_template = f.read()
+
+    coach_cards_links_html = """"""
+    for coach in coaches_data:
+        coach_name = coach.get('name', 'Unknown Coach')
+        coach_link = coach.get('link', '')
+        if coach_link:
+            coach_cards_links_html += f'<div class=\"col-md-4 mb-4\"><a href=\"/{coach_link}\" class=\"card-link\"><div class=\"card\"><div class=\"card-body\"><h5 class=\"card-title\">{coach_name}</h5></div></div></a></div>\n'
+        
+    final_index_html = index_template.replace('{{coach_cards_list}}', coach_cards_links_html)
+    write_file(path=os.path.join(OUTPUT_DIR, 'index.html'), content=final_index_html)
+    print(f'Generated: {os.path.join(OUTPUT_DIR, 'index.html')}')
 
 if __name__ == '__main__':
     generate_coach_cards()
