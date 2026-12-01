@@ -1,6 +1,6 @@
+
 plugins = []
 headers = []
-redirects = []
 
 [build]
 command = "python scripts/generate_coach_cards.py"
@@ -12,3 +12,8 @@ PYTHON_VERSION = "3.9"
 
 [functions]
   directory = "netlify/functions"
+
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
