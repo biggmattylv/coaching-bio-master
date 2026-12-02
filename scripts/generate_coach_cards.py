@@ -5,7 +5,7 @@ import subprocess
 
 COACHES_JSON_PATH = '/home/sophie-msvegas/coaching-bio-master/dist/coaches.json'
 TEMPLATE_PATH = '/home/sophie-msvegas/coaching-bio-master/templates/coach_card_base.html'
-OUTPUT_DIR = '/home/sophie-msvegas/coaching-bio-master/dist/'
+OUTPUT_DIR = '/home/sophie-msvegas/coaching-bio-master/'
 GOOGLE_TOKEN_PATH = '/home/sophie-msvegas/.hermes/profiles/sophie/google_token.json'
 GOOGLE_CALENDAR_API_BASE = 'https://www.googleapis.com/calendar/v3/calendars'
 

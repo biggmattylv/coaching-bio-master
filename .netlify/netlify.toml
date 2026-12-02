@@ -4,7 +4,7 @@ headers = []
 
 [build]
 command = "python scripts/generate_coach_cards.py"
-publish = "dist"
+publish = "."
 
 [build.environment]
 NODE_VERSION = "18"
