@@ -141,7 +141,7 @@ def generate_coach_cards():
             coach_cards_links_html += f'<div class=\"col-md-4 mb-4\"><a href=\"/{coach_link}\" class=\"card-link\"><div class=\"card\"><div class=\"card-body\"><h5 class=\"card-title\">{coach_name}</h5></div></div></a></div>\n'
         
     final_index_html = index_template.replace('{{coach_cards_list}}', coach_cards_links_html)
-    index_output = os.path.join(OUTPUT_DIR, 'index.html')
+    index_output = os.path.join(OUTPUT_DIR, 'directory.html')
     with open(index_output, 'w', encoding='utf-8') as f:
         f.write(final_index_html)
     print(f'Generated: {index_output}')
