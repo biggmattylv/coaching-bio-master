@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build": "python scripts/generate_coach_cards.py"
+    "build": "python3 scripts/generate_coach_cards.py"
   }
 }
