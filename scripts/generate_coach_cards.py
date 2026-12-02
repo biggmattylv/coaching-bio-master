@@ -1,7 +1,7 @@
 import json
 import os
 import time
-from hermes_tools import terminal, write_file, read_file
+import subprocess
 
 COACHES_JSON_PATH = '/home/sophie-msvegas/coaching-bio-master/dist/coaches.json'
 TEMPLATE_PATH = '/home/sophie-msvegas/coaching-bio-master/templates/coach_card_base.html'
@@ -26,44 +26,38 @@ def create_google_calendar(access_token, summary, timezone):
         "summary": summary,
         "timeZone": timezone
     }
-    create_calendar_command = f"""
-curl -s -X POST \
-  '{GOOGLE_CALENDAR_API_BASE}' \
-  -H 'Authorization: Bearer {access_token}' \
-  -H 'Content-Type: application/json' \
-  -d '{json.dumps(create_calendar_payload)}'
-"""
-    response = terminal(command=create_calendar_command)
-    if response['exit_code'] == 0:
-        try:
-            calendar_data = json.loads(response['output'])
+    cmd = [
+        "curl", "-s", "-X", "POST",
+        GOOGLE_CALENDAR_API_BASE,
+        "-H", f"Authorization: Bearer {access_token}",
+        "-H", "Content-Type: application/json",
+        "-d", json.dumps(create_calendar_payload)
+    ]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+        if result.returncode == 0:
+            calendar_data = json.loads(result.stdout)
             return calendar_data.get('id')
-        except json.JSONDecodeError:
-            print(f"Failed to parse calendar creation response: {response['output']}")
-            return None
-    else:
-        print(f"Failed to create calendar: {response['output']}")
-        return None
+    except Exception as e:
+        print(f"Failed to create calendar: {e}")
+    return None
 
 def set_calendar_public_permission(access_token, calendar_id):
     acl_payload = {
-        "scope": {
-            "type": "default"
-        },
+        "scope": {"type": "default"},
         "role": "reader"
     }
-    set_permission_command = f"""
-curl -s -X POST \
-  '{GOOGLE_CALENDAR_API_BASE}/{calendar_id}/acl' \
-  -H 'Authorization: Bearer {access_token}' \
-  -H 'Content-Type: application/json' \
-  -d '{json.dumps(acl_payload)}'
-"""
-    response = terminal(command=set_permission_command)
-    if response['exit_code'] == 0:
-        return True
-    else:
-        print(f"Failed to set calendar permissions: {response['output']}")
+    cmd = [
+        "curl", "-s", "-X", "POST",
+        f"{GOOGLE_CALENDAR_API_BASE}/{calendar_id}/acl",
+        "-H", f"Authorization: Bearer {access_token}",
+        "-H", "Content-Type: application/json",
+        "-d", json.dumps(acl_payload)
+    ]
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+        return result.returncode == 0
+    except Exception:
         return False
 
 def generate_coach_cards():
@@ -130,7 +124,8 @@ def generate_coach_cards():
         generated_html = generated_html.replace('{{google_calendar_link}}', google_calendar_html)
 
         output_filename = os.path.join(OUTPUT_DIR, f'{coach_link_base}.html')
-        write_file(path=output_filename, content=generated_html)
+        with open(output_filename, 'w', encoding='utf-8') as f:
+            f.write(generated_html)
         print(f'Generated: {output_filename}')
 
     # Generate the main index.html
@@ -146,8 +141,10 @@ def generate_coach_cards():
             coach_cards_links_html += f'<div class=\"col-md-4 mb-4\"><a href=\"/{coach_link}\" class=\"card-link\"><div class=\"card\"><div class=\"card-body\"><h5 class=\"card-title\">{coach_name}</h5></div></div></a></div>\n'
         
     final_index_html = index_template.replace('{{coach_cards_list}}', coach_cards_links_html)
-    write_file(path=os.path.join(OUTPUT_DIR, 'index.html'), content=final_index_html)
-    print(f'Generated: {os.path.join(OUTPUT_DIR, 'index.html')}')
+    index_output = os.path.join(OUTPUT_DIR, 'index.html')
+    with open(index_output, 'w', encoding='utf-8') as f:
+        f.write(final_index_html)
+    print(f'Generated: {index_output}')
 
 if __name__ == '__main__':
     generate_coach_cards()
