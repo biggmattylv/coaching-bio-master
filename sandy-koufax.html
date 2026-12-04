@@ -7,30 +7,39 @@
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap" rel="stylesheet">
     <style>
         :root { --dodger-blue: #005a9c; --accent: #FF5E5E; --dark: #111; --box-bg: #1a1a1a; --text: #fff; }
-        body { font-family: 'Roboto', sans-serif; background: #000; color: var(--text); margin: 0; padding: 20px; }
-        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/assets/field-hero.png'); background-size: cover; background-position: center; padding: 60px 20px; text-align: center; border-bottom: 5px solid var(--dodger-blue); border-radius: 20px 20px 0 0; }
-        .container { max-width: 600px; margin: -30px auto 20px; }
-        .module-box { background: var(--box-bg); padding: 25px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #333; text-align: center; }
-        h1 { margin: 10px 0; font-size: 2.2em; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; }
-        .subtitle { color: #aaa; text-transform: uppercase; letter-spacing: 2px; font-size: 0.9em; font-weight: bold; }
-        h3 { color: var(--dodger-blue); margin-top: 0; text-transform: uppercase; }
-        .btn-premium { display: block; background: var(--dodger-blue); color: white; border: none; padding: 15px; width: 100%; border-radius: 8px; font-weight: bold; margin-bottom: 10px; cursor: pointer; text-transform: uppercase; text-decoration: none; box-sizing: border-box; text-align: center; font-size: 1em; }
+        body { font-family: 'Roboto', sans-serif; background: #000; color: var(--text); margin: 0; padding: 12px; box-sizing: border-box; }
+        .wrapper { max-width: 600px; margin: 0 auto; width: 100%; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/assets/field-hero.png'); background-size: cover; background-position: center; padding: 40px 15px; text-align: center; border-bottom: 4px solid var(--dodger-blue); border-radius: 16px 16px 0 0; }
+        .container { max-width: 600px; margin: -20px auto 20px; width: 100%; box-sizing: border-box; padding: 0 4px; }
+        .module-box { background: var(--box-bg); padding: 20px 15px; border-radius: 14px; margin-bottom: 16px; border: 1px solid #333; text-align: center; box-sizing: border-box; }
+        h1 { margin: 8px 0; font-size: 1.8em; font-weight: 900; text-transform: uppercase; letter-spacing: 1px; word-break: break-word; }
+        .subtitle { color: #aaa; text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.85em; font-weight: bold; }
+        h3 { color: var(--dodger-blue); margin-top: 0; text-transform: uppercase; font-size: 1.2em; }
+        p { font-size: 0.95em; line-height: 1.5; color: #ddd; }
+        .btn-premium { display: block; background: var(--dodger-blue); color: white; border: none; padding: 14px; width: 100%; border-radius: 8px; font-weight: bold; margin-bottom: 10px; cursor: pointer; text-transform: uppercase; text-decoration: none; box-sizing: border-box; text-align: center; font-size: 0.95em; }
         .btn-premium:hover { opacity: 0.9; }
         .btn-group { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 15px; }
-        .btn-group a, .btn-group button { flex: 1; min-width: 140px; padding: 12px 20px; border-radius: 8px; font-weight: bold; text-decoration: none; text-transform: uppercase; border: none; cursor: pointer; }
+        .btn-group a, .btn-group button { flex: 1; min-width: 130px; padding: 12px 16px; border-radius: 8px; font-weight: bold; text-decoration: none; text-transform: uppercase; border: none; cursor: pointer; font-size: 0.9em; box-sizing: border-box; text-align: center; display: inline-block; }
         .btn-primary { background: var(--dodger-blue); color: white; }
         .btn-success { background: #28a745; color: white; }
         .btn-secondary { background: #444; color: white; }
         .btn-info { background: #17a2b8; color: white; }
-        .back-link { display: inline-block; margin-bottom: 20px; color: #aaa; text-decoration: none; font-size: 0.9em; }
+        .back-link { display: inline-block; margin-bottom: 12px; color: #aaa; text-decoration: none; font-size: 0.85em; }
         .back-link:hover { color: #fff; }
+        @media (max-width: 480px) {
+            body { padding: 8px; }
+            .hero { padding: 30px 10px; }
+            h1 { font-size: 1.5em; }
+            .btn-group { flex-direction: column; }
+            .btn-group a, .btn-group button { width: 100%; }
+        }
     </style>
 </head>
 <body>
-    <div style="max-width: 600px; margin: 0 auto;">
+    <div class="wrapper">
         <a href="/directory.html" class="back-link">← Back to Directory</a>
     </div>
-    <div class="hero">
+    <div class="hero wrapper">
         <h1>Sandy Koufax</h1>
         <p class="subtitle">Baseball Coach &bull; Los Angeles, CA</p>
     </div>
