@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Checklist is Ready! | CoachingBio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --green-accent: #10b981;
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2rem 1rem; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .success-box {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 3rem 2.5rem;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            border-top: 4px solid var(--green-accent);
+        }
+        h1 { font-size: 2.4rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; color: var(--green-accent); }
+        p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
+        
+        .upsell-card {
+            background-color: var(--bg-module);
+            border: 2px solid var(--red-accent);
+            border-radius: var(--radius-module);
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 40px var(--red-glow);
+        }
+        .upsell-badge {
+            background: rgba(229, 57, 53, 0.2);
+            color: var(--red-accent);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .upsell-card h2 { font-size: 2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1rem; }
+        .price-tag { font-size: 1.8rem; font-weight: 900; color: var(--gold-accent); margin-bottom: 1.5rem; }
+        .price-tag span { font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+        
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--red-accent);
+            color: white;
+            text-decoration: none;
+            padding: 1.1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px var(--red-glow);
+            font-size: 1.1rem;
+            transition: opacity 0.2s;
+            margin-top: 1.5rem;
+        }
+        .btn-cta:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="success-box">
+            <h1>🎉 Your Checklist is on its Way!</h1>
+            <p>We’ve dispatched <strong>The Ultimate High School Athlete Recruiting & Scouting Checklist</strong> to your email inbox. Check your spam folder if it doesn't arrive within 2 minutes.</p>
+            <a href="#" style="color: var(--red-accent); font-weight: 700; text-decoration: none;">📥 Click Here to Download PDF Directly</a>
+        </div>
+
+        <div class="upsell-card">
+            <span class="upsell-badge">⚡ Special One-Time Offer</span>
+            <h2>Want to Stand Out Instantly to College Scouts?</h2>
+            <p>Paper resumes get lost in the shuffle. Give college coaches a professional, high-impact **Digital Authority Card** featuring your verified metrics, highlight video, game schedule, and direct calendar booking.</p>
+            <div class="price-tag">$50 Setup <span>+ $25/month</span></div>
+            <p style="font-size: 0.95rem; color: var(--text-light); margin-bottom: 1.5rem;">✔ Fully built and deployed in 24 hours. Keep 100% of your training booking fees with direct Venmo/Zelle buttons.</p>
+            <a href="https://coachingbio.netlify.app" class="btn-cta">Claim Your Digital Authority Card →</a>
+        </div>
+    </div>
+</body>
+</html>

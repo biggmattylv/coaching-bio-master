@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ultimate Athlete Recruiting & Scouting Checklist | CoachingBio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --bg-input: #1a1d26;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2rem 1rem; }
+        .container { max-width: 750px; margin: 0 auto; }
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .badge {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--red-accent);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.6rem; font-weight: 900; text-transform: uppercase; line-height: 1.2; margin-bottom: 1rem; }
+        h1 span { color: var(--red-accent); }
+        .subtitle { color: var(--text-muted); font-size: 1.15rem; max-width: 650px; margin: 0 auto; }
+        
+        .optin-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-top: 4px solid var(--red-accent);
+        }
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        .benefits-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: var(--text-light);
+        }
+        .benefits-list li span { color: var(--gold-accent); font-weight: 800; }
+        
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--text-light); }
+        input {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: var(--border-thin);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        input:focus { outline: none; border-color: var(--red-accent); }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--red-accent);
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--red-glow);
+            font-size: 1.1rem;
+            transition: opacity 0.2s;
+            margin-top: 1.5rem;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+        .guarantee { text-align: center; font-size: 0.85rem; color: var(--text-muted); margin-top: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <span class="badge">🔥 Summerlin & Las Vegas Youth Baseball</span>
+            <h1>How to Get Your High School Athlete <span>Noticed by College Scouts</span></h1>
+            <p class="subtitle">Download the exact recruiting checklist and verified metrics used by elite travel programs to secure college roster scholarships.</p>
+        </div>
+
+        <div class="optin-card">
+            <ul class="benefits-list">
+                <li><span>✓</span> <strong>Verified Metrics:</strong> The exact numbers (Exit Velo, 60-Yard, Pop Time) scouts demand.</li>
+                <li><span>✓</span> <strong>Scouting Video Blueprint:</strong> How to film and structure a profile video that coaches actually watch.</li>
+                <li><span>✓</span> <strong>Direct Outreach:</strong> Proven email & message templates to get college coaches responding.</li>
+            </ul>
+
+            <form action="thankyou.html" method="GET">
+                <div class="form-group">
+                    <label>Parent / Guardian Name *</label>
+                    <input type="text" name="parent_name" required placeholder="e.g. Matthew Evans">
+                </div>
+                <div class="form-group">
+                    <label>Player Full Name & Grad Year *</label>
+                    <input type="text" name="player_info" required placeholder="e.g. Matthew Jordan (2027)">
+                </div>
+                <div class="form-group">
+                    <label>Email Address (Where we send the PDF) *</label>
+                    <input type="email" name="email" required placeholder="e.g. me@mattysells.vegas">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Phone Number *</label>
+                    <input type="tel" name="phone" required placeholder="e.g. (702) 555-0199">
+                </div>
+                <button type="submit" class="btn-submit">Download Free Recruiting Checklist →</button>
+            </form>
+            <p class="guarantee">🔒 100% Free. No spam. Instant access sent directly to your inbox.</p>
+        </div>
+    </div>
+</body>
+</html>
