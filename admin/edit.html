@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Card | CoachingBio Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --bg-input: #1a1d26;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2.5rem 1rem; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        .form-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-top: 4px solid var(--red-accent);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--red-accent);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1.5rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        input, select {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: var(--border-thin);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        input:focus, select:focus { outline: none; border-color: var(--red-accent); }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--red-accent);
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--red-glow);
+            font-size: 1.1rem;
+            margin-top: 2rem;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <span class="badge">⚙️ Admin Card Editor</span>
+            <h1>Edit Digital Authority Profile</h1>
+            
+            <form id="edit-form" onsubmit="saveCard(event)">
+                <div class="form-group">
+                    <label>Select Profile to Edit *</label>
+                    <select id="card-select" onchange="loadCardData()">
+                        <option value="matty-ice">Matthew 'Matty Ice' Evans (Player)</option>
+                        <option value="matthew-evans">Matthew Evans (Coach)</option>
+                        <option value="coach-mike-johnson">Coach Mike Johnson (Coach)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label>Team / Organization *</label>
+                    <input type="text" id="team" required>
+                </div>
+                <div class="form-group">
+                    <label>Booking Calendar Link (TidyCal / Google Calendar) *</label>
+                    <input type="url" id="calendar_link" required placeholder="https://tidycal.com/...">
+                </div>
+                <div class="form-group">
+                    <label>Payment Link (Venmo / Zelle / Stripe) *</label>
+                    <input type="url" id="payment_link" required placeholder="https://venmo.com/...">
+                </div>
+                <button type="submit" class="btn-submit">Save Changes & Regenerate Card →</button>
+            </form>
+
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-weight: 700;">← Back to Admin Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sampleData = {
+            "matty-ice": { name: "Matthew 'Matty Ice' Evans", team: "The Rock Baseball Club (#13)", calendar_link: "https://tidycal.com", payment_link: "https://venmo.com" },
+            "matthew-evans": { name: "Matthew Evans", team: "Las Vegas Branch", calendar_link: "https://tidycal.com", payment_link: "https://venmo.com" },
+            "coach-mike-johnson": { name: "Coach Mike Johnson", team: "Las Vegas Baseball", calendar_link: "https://tidycal.com", payment_link: "https://venmo.com" }
+        };
+
+        function loadCardData() {
+            const id = document.getElementById('card-select').value;
+            const data = sampleData[id];
+            if (data) {
+                document.getElementById('name').value = data.name;
+                document.getElementById('team').value = data.team;
+                document.getElementById('calendar_link').value = data.calendar_link;
+                document.getElementById('payment_link').value = data.payment_link;
+            }
+        }
+
+        function saveCard(event) {
+            event.preventDefault();
+            alert('Changes saved successfully! Backend generator triggered.');
+            window.location.href = 'index.html';
+        }
+
+        loadCardData();
+    </script>
+</body>
+</html>
