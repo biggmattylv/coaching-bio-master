@@ -6,144 +6,257 @@
     <title>Matthew "Matty Ice" Evans (#13) - The Rock Baseball | CoachingBio Player Profile</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --bg-dark: #07080a;
-            --bg-module: rgba(18, 20, 28, 0.88);
-            --red-accent: #e53935;
-            --red-glow: rgba(229, 57, 53, 0.4);
-            --gold-accent: #ffb300;
-            --text-light: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-thin: 1px solid rgba(255, 255, 255, 0.1);
-            --radius-module: 16px;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-        
-        body {
-            background-color: #07080a;
-            background-image: 
-                radial-gradient(circle at 50% 20%, rgba(30, 41, 59, 0.8) 0%, rgba(7, 8, 10, 0.98) 75%),
-                linear-gradient(135deg, rgba(229, 57, 53, 0.1) 0%, transparent 60%),
-                repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 40px);
-            background-attachment: fixed;
-            color: var(--text-light);
-            line-height: 1.6;
-            padding: 2rem 1rem;
-            min-height: 100vh;
-        }
+/* CoachingBio World-Class Athletic Authority Card CSS Master */
 
-        .container {
-            max-width: 780px;
-            margin: 0 auto;
-            width: 100%;
-        }
-        
-        .profile-header {
-            background-color: var(--bg-module);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: var(--border-thin);
-            border-radius: var(--radius-module);
-            padding: 3rem 2rem;
-            text-align: center;
-            margin-bottom: 2rem;
-            border-top: 5px solid var(--red-accent);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
-        }
-        
-        .avatar-container {
-            width: 140px;
-            height: 140px;
-            margin: 0 auto 1.5rem auto;
-            border-radius: 50%;
-            border: 4px solid var(--red-accent);
-            overflow: hidden;
-            background-color: #1a1d26;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 25px var(--red-glow);
-        }
-        .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .badge {
-            display: inline-block;
-            background: rgba(229, 57, 53, 0.2);
-            color: var(--red-accent);
-            border: 1px solid rgba(229, 57, 53, 0.4);
-            padding: 0.4rem 1.2rem;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-        }
-        
-        h1 { font-size: 2.6rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
-        .sub-heading { color: var(--text-muted); font-size: 1.15rem; font-weight: 600; margin-bottom: 1.5rem; }
-        
-        .metrics-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-            margin-bottom: 2rem;
-        }
-        .metric-card {
-            background-color: var(--bg-module);
-            backdrop-filter: blur(16px);
-            border: var(--border-thin);
-            border-radius: 14px;
-            padding: 1.5rem 1rem;
-            text-align: center;
-        }
-        .metric-value { font-size: 2rem; font-weight: 900; color: var(--gold-accent); margin-bottom: 0.25rem; }
-        .metric-label { font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+:root {
+    --bg-base: #07080b;
+    --card-bg: rgba(16, 19, 28, 0.85);
+    --card-border: 1px solid rgba(255, 255, 255, 0.12);
+    --card-border-glow: 1px solid rgba(229, 57, 53, 0.4);
+    --accent-red: #ff1744;
+    --accent-red-glow: rgba(255, 23, 68, 0.35);
+    --accent-gold: #ffb300;
+    --accent-gold-glow: rgba(255, 179, 0, 0.3);
+    --text-primary: #ffffff;
+    --text-secondary: #9ca3af;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+}
 
-        .module-card {
-            background-color: var(--bg-module);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: var(--border-thin);
-            border-radius: var(--radius-module);
-            padding: 2.5rem 2rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
-        }
-        .module-card h3 { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.25rem; border-left: 4px solid var(--red-accent); padding-left: 0.75rem; }
-        
-        .video-placeholder {
-            background: rgba(26, 29, 38, 0.95);
-            border: var(--border-thin);
-            border-radius: 12px;
-            height: 320px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-muted);
-            font-weight: 600;
-            text-align: center;
-            padding: 1rem;
-        }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
 
-        .btn-action {
-            display: block;
-            width: 100%;
-            background-color: var(--red-accent);
-            color: white;
-            text-align: center;
-            text-decoration: none;
-            padding: 1.1rem;
-            border-radius: 8px;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 4px 25px var(--red-glow);
-            font-size: 1.05rem;
-            margin-top: 1.25rem;
-            transition: transform 0.2s;
-        }
-        .btn-action:hover { transform: translateY(-2px); opacity: 0.95; }
+body {
+    background-color: var(--bg-base);
+    background-image: 
+        radial-gradient(circle at 50% 15%, rgba(28, 37, 65, 0.75) 0%, rgba(7, 8, 11, 0.98) 70%),
+        linear-gradient(135deg, rgba(255, 23, 68, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 60px);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 2.5rem 1rem;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 780px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Profile Header */
+.profile-header {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: var(--card-border-glow);
+    border-radius: var(--radius-lg);
+    padding: 3.5rem 2rem 2.5rem 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.profile-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--accent-red), var(--accent-gold), var(--accent-red));
+}
+
+.avatar-container {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 1.5rem auto;
+    border-radius: 50%;
+    border: 4px solid var(--accent-red);
+    overflow: hidden;
+    background-color: #1a1d26;
+    box-shadow: 0 0 30px var(--accent-red-glow), 0 10px 25px rgba(0,0,0,0.6);
+    position: relative;
+}
+
+.avatar-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 23, 68, 0.15);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 23, 68, 0.3);
+    padding: 0.45rem 1.25rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 15px var(--accent-red-glow);
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.sub-heading {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Metrics Grid */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.metric-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1rem;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 179, 0, 0.4);
+}
+
+.metric-value {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: var(--accent-gold);
+    margin-bottom: 0.25rem;
+    text-shadow: 0 0 20px var(--accent-gold-glow);
+}
+
+.metric-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Module Cards */
+.module-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: var(--card-border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease;
+}
+
+.module-card:hover {
+    border-color: rgba(255, 23, 68, 0.3);
+}
+
+.module-card h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.5rem;
+    border-left: 4px solid var(--accent-red);
+    padding-left: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Video Placeholder */
+.video-placeholder {
+    background: linear-gradient(145deg, #0d0f17, #161a26);
+    border: var(--card-border);
+    border-radius: var(--radius-md);
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    font-weight: 700;
+    text-align: center;
+    padding: 1rem;
+    box-shadow: inset 0 4px 20px rgba(0,0,0,0.8);
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+}
+
+.video-placeholder:hover {
+    border-color: var(--accent-red);
+    color: var(--text-primary);
+}
+
+/* Action Buttons */
+.btn-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-red), #c62828);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    box-shadow: 0 8px 25px var(--accent-red-glow);
+    font-size: 1.05rem;
+    margin-top: 1.25rem;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255,255,255,0.15);
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 23, 68, 0.5);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #1a1d26, #12141c);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+}
+
+.btn-secondary:hover {
+    border-color: rgba(255,255,255,0.3);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 2.1rem; }
+    .metrics-grid { grid-template-columns: 1fr; }
+    .profile-header { padding: 2.5rem 1.25rem; }
+    .module-card { padding: 1.75rem 1.25rem; }
+}
+
     </style>
 </head>
 <body>
@@ -156,7 +269,7 @@
             <h1>Matthew "Matty Ice" Evans</h1>
             <p class="sub-heading">Catcher / Infield | #13 • The Rock Baseball Club (Class of 2027)</p>
             <div style="margin-top: 1rem;">
-                <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); padding: 0.35rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">✔ Verified AI Pro Grade: Elite Tier</span>
+                <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); padding: 0.35rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem; letter-spacing: 1px;">✔ Verified AI Pro Grade: Elite Tier</span>
             </div>
         </div>
 
@@ -178,21 +291,23 @@
         <div class="module-card">
             <h3>🎥 Verified Highlight Reel</h3>
             <div class="video-placeholder">
-                ▶ Click to Watch Matty Ice Summer 2026 Showcase Reel (YouTube / HUDL)
+                <div style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent-red);">▶</div>
+                <div>Click to Watch Matty Ice Summer 2026 Showcase Reel</div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">HUDL / YouTube 4K HD</div>
             </div>
             <a href="https://youtube.com" target="_blank" class="btn-action">View Full Scouting Video Hub →</a>
         </div>
 
         <div class="module-card">
             <h3>🔗 Recruiting & Social Hub</h3>
-            <a href="https://fieldlevel.com" target="_blank" class="btn-action" style="background-color: #2563eb; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);">View FieldLevel Profile</a>
-            <a href="https://twitter.com" target="_blank" class="btn-action" style="background-color: #000000; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);">Follow on X (Twitter)</a>
+            <a href="https://fieldlevel.com" target="_blank" class="btn-action" style="background: linear-gradient(135deg, #1d4ed8, #2563eb); box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);">View FieldLevel Profile</a>
+            <a href="https://twitter.com" target="_blank" class="btn-action btn-secondary">Follow on X (Twitter)</a>
         </div>
 
         <div class="module-card">
             <h3>📞 Direct Contact & Inquiries</h3>
-            <a href="mailto:me@mattysells.vegas" class="btn-action">Email Family / Management</a>
-            <a href="tel:7025550199" class="btn-action" style="background-color: rgba(26, 29, 38, 0.95); border: var(--border-thin);">Call / Text Guardian</a>
+            <a href="mailto:me@mattysells.vegas" class="btn-action btn-secondary">Email Family / Management</a>
+            <a href="tel:7025550199" class="btn-action btn-secondary">Call / Text Guardian</a>
         </div>
     </div>
 </body>
