@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athlete Digital Authority Card Intake | CoachingBio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --bg-input: #1a1d26;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2rem 1rem; }
+        .container { max-width: 1050px; margin: 0 auto; }
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .badge {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--red-accent);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; line-height: 1.2; margin-bottom: 1rem; }
+        h1 span { color: var(--red-accent); }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 650px; margin: 0 auto; }
+        
+        .form-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-top: 4px solid var(--red-accent);
+        }
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; color: var(--text-light); }
+        input, select, textarea {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: var(--border-thin);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red-accent); }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--red-accent);
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--red-glow);
+            font-size: 1.1rem;
+            transition: opacity 0.2s;
+            margin-top: 1.5rem;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <span class="badge">🚀 CoachingBio Athlete Portal</span>
+            <h1>Build Your <span>Digital Authority Card</span></h1>
+            <p class="subtitle">Submit your player details, metrics, and highlight links. We build and deploy your custom scouting profile in 24 hours.</p>
+        </div>
+
+        <div class="form-card">
+            <form action="https://formspree.io/f/therocklvbb" method="POST">
+                <div class="form-group">
+                    <label>Athlete Full Name & Jersey Number *</label>
+                    <input type="text" name="athlete_name" required placeholder="e.g. Matthew 'Matty Ice' Evans (#13)">
+                </div>
+                <div class="form-group">
+                    <label>Position(s) & Grad Year *</label>
+                    <input type="text" name="position_grad" required placeholder="e.g. Catcher / Infield | Class of 2027">
+                </div>
+                <div class="form-group">
+                    <label>High School / Travel Team *</label>
+                    <input type="text" name="team" required placeholder="e.g. The Rock Baseball Club (Summerlin, NV)">
+                </div>
+                <div class="metrics-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <label>Exit Velo</label>
+                        <input type="text" name="exit_velo" placeholder="e.g. 85+ MPH">
+                    </div>
+                    <div>
+                        <label>60-Yard Dash</label>
+                        <input type="text" name="sixty_yard" placeholder="e.g. 6.95s">
+                    </div>
+                    <div>
+                        <label>Primary Metric (Pop / Velo)</label>
+                        <input type="text" name="primary_metric" placeholder="e.g. 82 MPH Infield">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Highlight Reel / Video Link (YouTube / HUDL) *</label>
+                    <input type="url" name="video_link" required placeholder="https://youtube.com/watch?v=...">
+                </div>
+                <div class="form-group">
+                    <label>FieldLevel Profile URL</label>
+                    <input type="url" name="fieldlevel_url" placeholder="https://fieldlevel.com/athlete/...">
+                </div>
+                <div class="form-group">
+                    <label>Parent / Guardian Email & Phone *</label>
+                    <input type="text" name="contact_info" required placeholder="me@mattysells.vegas | (702) 555-0199">
+                </div>
+                <button type="submit" class="btn-submit">Submit Profile for 24-Hour Build ($19.99 Setup) →</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
