@@ -3,83 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Elite Coaching | CoachingBio.com</title>
+    <title>Matthew "Matty Ice" Evans (#13) - The Rock Baseball | CoachingBio Player Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
-        :root { --dodger-blue: #005A9C; --silver: #A5ACAF; --white: #FFFFFF; --bg: #f8f9fa; }
-        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: #333; margin: 0; padding: 20px; }
-        .container { max-width: 600px; margin: 0 auto; background: var(--white); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 1px solid #eee; }
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body {
+            background: linear-gradient(rgba(10,11,14,0.85), rgba(18,20,28,0.92)), url('https://images.unsplash.com/photo-1519766304817-4f37bda74a29?w=1600&auto=format&fit=crop&q=80') no-repeat center center fixed;
+            background-size: cover; background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2rem 1rem; }
+        .container { max-width: 1050px; margin: 0 auto; }
         
-        .header { text-align: center; padding: 80px 20px; background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('../assets/Screenshot 2026-03-22 214025.png'); background-size: cover; background-position: center; color: var(--white); }
-        .profile-pic { width: 140px; height: 140px; border-radius: 50%; border: 5px solid var(--white); box-shadow: 0 5px 15px rgba(0,0,0,0.3); margin-bottom: 15px; }
-        h1 { margin: 10px 0 5px; font-size: 2em; letter-spacing: -0.5px; }
-        .title { color: var(--silver); text-transform: uppercase; font-weight: 800; letter-spacing: 2px; font-size: 0.85em; }
+        .profile-header {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--red-accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--red-accent);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .sub-heading { color: var(--text-muted); font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; }
         
-        .content { padding: 30px; }
-        .card { background: #fff; border: 1px solid #eee; padding: 20px; border-radius: 12px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
-        h2 { color: var(--dodger-blue); font-size: 1.2em; margin-top: 0; border-left: 4px solid var(--dodger-blue); padding-left: 10px; }
-        .bio { line-height: 1.7; color: #555; }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        .metric-value { font-size: 1.8rem; font-weight: 900; color: var(--gold-accent); margin-bottom: 0.25rem; }
+        .metric-label { font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+
+        .module-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .module-card h3 { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1rem; border-left: 4px solid var(--red-accent); padding-left: 0.75rem; }
         
-        .btn { display: block; background: var(--dodger-blue); color: white; padding: 16px; border-radius: 10px; text-align: center; text-decoration: none; font-weight: bold; margin-top: 20px; box-shadow: 0 4px 10px rgba(0,90,156,0.2); transition: transform 0.2s; }
-        .btn:hover { transform: translateY(-2px); }
-        
-        footer { text-align: center; padding: 30px; color: var(--silver); font-size: 0.8em; }
+        .video-placeholder {
+            background: #1a1d26;
+            border: var(--border-thin);
+            border-radius: 12px;
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .btn-action {
+            display: block;
+            width: 100%;
+            background-color: var(--red-accent);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px var(--red-glow);
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        .btn-action:hover { opacity: 0.9; }
     </style>
 </head>
 <body>
     <div class="container">
-        <header class="header" style="position: relative;">
-            <!-- Logo Top Left -->
-            <div style="position: absolute; top: 10px; left: 10px;">
-                <img src="../assets/logo.png" alt="CoachingBio.com Logo" style="width: 80px; height: auto;">
-            </div>
-            
-            <!-- Hero Stack (Centered) -->
-            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
-                <h1 class="name" style="margin: 0;">Coach Name</h1>
-                <p class="title" style="margin: 5px 0 20px;">Elite Athletic Instruction</p>
-                
-                <!-- Buttons Center Under Hero -->
-                <div style="display: flex; gap: 10px;">
-                    <a href="tel:+15551234567" style="background: white; color: var(--dodger-blue); padding: 8px 15px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.8em; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">CALL</a>
-                    <a href="sms:+15551234567" style="background: white; color: var(--dodger-blue); padding: 8px 15px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.8em; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">TEXT</a>
-                    <a href="mailto:me@mattysells.vegas" style="background: white; color: var(--dodger-blue); padding: 8px 15px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.8em; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">EMAIL</a>
-                </div>
-            </div>
-        </header>
-        <main class="content">
-            <div class="card">
-                <h2>Free Resources</h2>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <a href="#" class="btn" style="margin: 0; padding: 12px; font-size: 0.8em;">Recruiting Roadmap (PDF)</a>
-                    <a href="#" class="btn" style="margin: 0; padding: 12px; font-size: 0.8em;">Daily Routine (PDF)</a>
-                    <a href="#" class="btn" style="margin: 0; padding: 12px; font-size: 0.8em;">Nutrition Guide (PDF)</a>
-                    <a href="#" class="btn" style="margin: 0; padding: 12px; font-size: 0.8em;">Mental Game (PDF)</a>
-                    <a href="#" class="btn" style="margin: 0; padding: 12px; font-size: 0.8em;">Equipment List (PDF)</a>
-                    <a href="#" class="btn" style="margin: 0; padding: 12px; font-size: 0.8em;">Coach Protocol (PDF)</a>
-                </div>
-            </div>
+        <div class="profile-header">
+            <span class="badge">⚾ The Rock Baseball Club • #13</span>
+            <h1>Matthew "Matty Ice" Evans</h1>
+            <p class="sub-heading">Utility / Infield / Pitcher | #13 | Summerlin, NV</p>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Summerlin, NV | The Rock Baseball</p>
+        </div>
 
-            <div class="card">
-                <h2>Experience</h2>
-                <ul style="padding-left: 20px; line-height: 1.8;">
-                    <li><strong>9U:</strong> SN</li>
-                    <li><strong>11U:</strong> LV Athletics</li>
-                    <li><strong>12U Tigers:</strong> Player</li>
-                    <li><strong>13U Dawgs:</strong> Player</li>
-                    <li><strong>14U GBG:</strong> Player</li>
-                    <li><strong>16U/18U Titans:</strong> Player</li>
-                    <li><strong>Doral Dragons HS:</strong> Player</li>
-                </ul>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-value">85+ MPH</div>
+                <div class="metric-label">Exit Velo</div>
             </div>
+            <div class="metric-card">
+                <div class="metric-value">6.95 s</div>
+                <div class="metric-label">60-Yard Dash</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">82 MPH</div>
+                <div class="metric-label">Infield Velo</div>
+            </div>
+        </div>
 
-            <div class="card">
-                <h2>The Approach</h2>
-                <p class="bio">Matthew Evans isn’t just an instructor—he’s a student of the game who lives it daily. A standout utility force for the Las Vegas Titans and Doral Academy, Matthew commands both corners of the infield with elite glove work at 1B and 3B. Known for massive power and exceptional barrel control, he is a perennial threat at the plate. Currently expanding his dominance, he is actively integrating advanced pitching mechanics into his arsenal.<br><br>What sets Matthew apart is his ability to bridge the gap between high-level theory and on-field execution. He turns complex mechanics into intuitive, actionable drills that resonate with young athletes. Matthew brings a rare combination of fresh perspective, relentless energy, and deep technical knowledge. He doesn't just teach the game—he mentors his athletes to become the best versions of themselves, ensuring their success lasts well beyond the diamond.</p>
+        <div class="module-card">
+            <h3>🎥 Scouting Highlight Reel</h3>
+            <div class="video-placeholder">
+                [Matty Ice #13 - Summerlin Game & Practice Highlights]
             </div>
-        </main>
-        <footer>
-            <p>CoachingBio.com | Elevate Your Game</p>
-        </footer>
+        </div>
+
+        <div class="module-card">
+            <h3>🤖 AI Pro Scout Audit</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Verified mechanical breakdown: Crisp footwork on the infield, explosive first step, disciplined approach at the plate with elite barrel control.</p>
+            <span style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.3rem 0.8rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">✔ Verified AI Pro Grade: Elite Tier</span>
+        </div>
+
+        <div class="module-card">
+            <h3>📅 Upcoming Game Schedule</h3>
+            <ul style="list-style: none; color: var(--text-muted);">
+                <li style="padding: 0.5rem 0; border-bottom: var(--border-thin);">📍 <strong>The Rock Summer Tournaments</strong> — Las Vegas & Henderson, NV</li>
+                <li style="padding: 0.5rem 0;">📍 <strong>Regional Showcases</strong> — Summer 2027 Circuit</li>
+            </ul>
+        </div>
+
+        <div class="module-card">
+            <h3>📞 Direct Contact & Inquiries</h3>
+            <a href="mailto:me@mattysells.vegas" class="btn-action">Email Family / Management</a>
+            <a href="tel:7025550199" class="btn-action" style="background-color: #1a1d26; border: var(--border-thin);">Call / Text Guardian</a>
+        </div>
     </div>
 </body>
 </html>
+
+<!-- Background baseball diamond cache-bust: 1797184759.232983 -->
