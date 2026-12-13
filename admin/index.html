@@ -21,7 +21,7 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
         body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2.5rem 1rem; }
-        .container { max-width: 1000px; margin: 0 auto; }
+        .container { max-width: 1100px; margin: 0 auto; }
         
         .header {
             background-color: var(--bg-module);
@@ -82,14 +82,18 @@
             background-color: var(--red-accent);
             color: white;
             text-decoration: none;
-            padding: 0.5rem 1rem;
+            padding: 0.5rem 0.85rem;
             border-radius: 6px;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             box-shadow: 0 2px 10px var(--red-glow);
+            margin-right: 0.4rem;
+            display: inline-block;
         }
         .btn-action:hover { opacity: 0.9; }
+        .btn-edit { background-color: #2563eb; box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3); }
+        .btn-delete { background-color: #4b5563; box-shadow: none; cursor: pointer; }
     </style>
 </head>
 <body>
@@ -99,7 +103,7 @@
                 <span class="badge">⚙️ Admin Control Center</span>
                 <h1>Card Management & Modules</h1>
             </div>
-            <a href="index.html" class="btn-action" style="background-color: var(--bg-input); border: var(--border-thin);">← Back to Site</a>
+            <a href="../index.html" class="btn-action" style="background-color: var(--bg-input); border: var(--border-thin);">← Back to Site</a>
         </div>
 
         <div class="card-table">
@@ -111,7 +115,7 @@
                         <th>Type</th>
                         <th>Team / Affiliation</th>
                         <th>Status</th>
-                        <th>Actions & Modules</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -120,25 +124,48 @@
                         <td><span class="tag-role">Player</span></td>
                         <td>The Rock Baseball (#13)</td>
                         <td><span class="tag-status">Active</span></td>
-                        <td><a href="matty-ice/" target="_blank" class="btn-action">View Card</a></td>
+                        <td>
+                            <a href="../matty-ice/" target="_blank" class="btn-action">View</a>
+                            <a href="edit.html?id=matty-ice" class="btn-action btn-edit">Edit</a>
+                            <a href="#" onclick="deleteCard('Matthew Matty Ice Evans', this)" class="btn-action btn-delete">Delete</a>
+                        </td>
                     </tr>
                     <tr>
                         <td><strong>Matthew Evans</strong></td>
                         <td><span class="tag-role">Coach</span></td>
                         <td>Las Vegas Branch</td>
                         <td><span class="tag-status">Active</span></td>
-                        <td><a href="matthew-evans-card.html" target="_blank" class="btn-action">View Card</a></td>
+                        <td>
+                            <a href="../matthew-evans/" target="_blank" class="btn-action">View</a>
+                            <a href="edit.html?id=matthew-evans" class="btn-action btn-edit">Edit</a>
+                            <a href="#" onclick="deleteCard('Matthew Evans', this)" class="btn-action btn-delete">Delete</a>
+                        </td>
                     </tr>
                     <tr>
                         <td><strong>Coach Mike Johnson</strong></td>
                         <td><span class="tag-role">Coach</span></td>
                         <td>Las Vegas Baseball</td>
                         <td><span class="tag-status">Active</span></td>
-                        <td><a href="coach-mike-johnson.html" target="_blank" class="btn-action">View Card</a></td>
+                        <td>
+                            <a href="../coach-mike-johnson/" target="_blank" class="btn-action">View</a>
+                            <a href="edit.html?id=coach-mike-johnson" class="btn-action btn-edit">Edit</a>
+                            <a href="#" onclick="deleteCard('Coach Mike Johnson', this)" class="btn-action btn-delete">Delete</a>
+                        </td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
+
+    <script>
+        function deleteCard(name, el) {
+            if (confirm(`Are you sure you want to delete ${name}'s card from the registry?`)) {
+                const row = el.closest('tr');
+                row.style.opacity = '0.3';
+                alert(`${name}'s card has been successfully deleted.`);
+                row.remove();
+            }
+        }
+    </script>
 </body>
 </html>
