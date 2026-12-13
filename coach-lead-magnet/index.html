@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Elite Coach Administrative Playbook | CoachingBio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --bg-input: #1a1d26;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { 
+            background: linear-gradient(rgba(10,11,14,0.92), rgba(18,20,28,0.95)), url('https://images.unsplash.com/photo-1592656094267-764a45160876?w=1600&auto=format&fit=crop&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-light); 
+            line-height: 1.6; 
+            padding: 3rem 1rem; 
+        }
+        .container { max-width: 750px; margin: 0 auto; }
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .badge {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--red-accent);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.6rem; font-weight: 900; text-transform: uppercase; line-height: 1.2; margin-bottom: 1rem; }
+        h1 span { color: var(--red-accent); }
+        .subtitle { color: var(--text-muted); font-size: 1.15rem; max-width: 650px; margin: 0 auto; }
+        
+        .optin-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-top: 4px solid var(--red-accent);
+        }
+        .benefits-list { list-style: none; margin-bottom: 2rem; }
+        .benefits-list li { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; font-size: 1.05rem; }
+        .benefits-list li span { color: var(--gold-accent); font-weight: 800; }
+        
+        .form-group { margin-bottom: 1.25rem; }
+        label { display: block; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; }
+        input {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: var(--border-thin);
+            border-radius: 8px;
+            padding: 0.9rem 1rem;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        input:focus { outline: none; border-color: var(--red-accent); }
+        .btn-submit {
+            display: block;
+            width: 100%;
+            background-color: var(--red-accent);
+            color: white;
+            border: none;
+            padding: 1.1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--red-glow);
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+        .btn-submit:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <span class="badge">🔥 Elite Coaching Leadership</span>
+            <h1>The Elite Coach <span>Administrative Playbook</span></h1>
+            <p class="subtitle">Download the exact team management, scheduling, and fee collection checklist used by elite travel ball programs.</p>
+        </div>
+
+        <div class="optin-card">
+            <ul class="benefits-list">
+                <li><span>✓</span> <strong>Streamlined Scheduling:</strong> Eliminate calendar chaos across parents and players.</li>
+                <li><span>✓</span> <strong>Direct Fee Collection:</strong> Seamless Venmo/Zelle payment workflows for training & dues.</li>
+                <li><span>✓</span> <strong>Digital Authority:</strong> How top coaches establish instant trust with college scouts.</li>
+            </ul>
+
+            <form action="https://formspree.io/f/therocklvbb" method="POST">
+                <div class="form-group">
+                    <label>Coach / Director Full Name *</label>
+                    <input type="text" name="coach_name" required placeholder="e.g. Coach Mike Johnson">
+                </div>
+                <div class="form-group">
+                    <label>Team / Organization Name *</label>
+                    <input type="text" name="team_name" required placeholder="e.g. Vegas Elite Baseball">
+                </div>
+                <div class="form-group">
+                    <label>Email Address (Where we send the Playbook) *</label>
+                    <input type="email" name="email" required placeholder="e.g. coach@vegaselite.com">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Phone Number *</label>
+                    <input type="tel" name="phone" required placeholder="e.g. (702) 555-0199">
+                </div>
+                <button type="submit" class="btn-submit">Download Free Coaching Playbook →</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
