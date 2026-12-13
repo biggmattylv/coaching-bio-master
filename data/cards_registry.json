@@ -1,0 +1,47 @@
+[
+  {
+    "id": "matty-ice",
+    "name": "Matthew 'Matty Ice' Evans",
+    "role": "Player",
+    "team": "The Rock Baseball Club (#13)",
+    "url": "matty-ice/",
+    "status": "Active",
+    "modules": {
+      "hero": true,
+      "metrics": true,
+      "video": true,
+      "social": true,
+      "ai_audit": true,
+      "schedule": true,
+      "contact": true
+    }
+  },
+  {
+    "id": "matthew-evans",
+    "name": "Matthew Evans",
+    "role": "Coach",
+    "team": "Las Vegas Branch",
+    "url": "matthew-evans-card.html",
+    "status": "Active",
+    "modules": {
+      "hero": true,
+      "calendar": true,
+      "payments": true,
+      "playbook": true
+    }
+  },
+  {
+    "id": "coach-mike-johnson",
+    "name": "Coach Mike Johnson",
+    "role": "Coach",
+    "team": "Las Vegas Baseball",
+    "url": "coach-mike-johnson.html",
+    "status": "Active",
+    "modules": {
+      "hero": true,
+      "calendar": true,
+      "payments": true,
+      "playbook": true
+    }
+  }
+]

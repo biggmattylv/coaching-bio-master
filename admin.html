@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoachingBio Admin Dashboard | Card Management & Modules</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --bg-input: #1a1d26;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --green-accent: #10b981;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2.5rem 1rem; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        .header {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--red-accent);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--red-accent);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+        h1 { font-size: 2.2rem; font-weight: 900; text-transform: uppercase; }
+        
+        .card-table {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); padding: 1rem; border-bottom: var(--border-thin); }
+        td { padding: 1.25rem 1rem; border-bottom: var(--border-thin); font-size: 0.95rem; }
+        .tag-role {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold-accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+        .tag-status {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green-accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+        .btn-action {
+            background-color: var(--red-accent);
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            box-shadow: 0 2px 10px var(--red-glow);
+        }
+        .btn-action:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <span class="badge">⚙️ Admin Control Center</span>
+                <h1>Card Management & Modules</h1>
+            </div>
+            <a href="index.html" class="btn-action" style="background-color: var(--bg-input); border: var(--border-thin);">← Back to Site</a>
+        </div>
+
+        <div class="card-table">
+            <h3 style="font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem;">Active Digital Authority Cards (Registry)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Card Name</th>
+                        <th>Type</th>
+                        <th>Team / Affiliation</th>
+                        <th>Status</th>
+                        <th>Actions & Modules</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Matthew "Matty Ice" Evans</strong></td>
+                        <td><span class="tag-role">Player</span></td>
+                        <td>The Rock Baseball (#13)</td>
+                        <td><span class="tag-status">Active</span></td>
+                        <td><a href="matty-ice/" target="_blank" class="btn-action">View Card</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Matthew Evans</strong></td>
+                        <td><span class="tag-role">Coach</span></td>
+                        <td>Las Vegas Branch</td>
+                        <td><span class="tag-status">Active</span></td>
+                        <td><a href="matthew-evans-card.html" target="_blank" class="btn-action">View Card</a></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Coach Mike Johnson</strong></td>
+                        <td><span class="tag-role">Coach</span></td>
+                        <td>Las Vegas Baseball</td>
+                        <td><span class="tag-status">Active</span></td>
+                        <td><a href="coach-mike-johnson.html" target="_blank" class="btn-action">View Card</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
