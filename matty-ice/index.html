@@ -18,13 +18,7 @@
             --radius-module: 16px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-        body { 
-            background: linear-gradient(rgba(10,11,14,0.92), rgba(18,20,28,0.95)), url('https://images.unsplash.com/photo-1592656094267-764a45160876?w=1600&auto=format&fit=crop&q=80') no-repeat center center fixed;
-            background-size: cover;
-            color: var(--text-light); 
-            line-height: 1.6; 
-            padding: 2rem 1rem; 
-        }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; padding: 2rem 1rem; }
         .container { max-width: 1050px; margin: 0 auto; }
         
         .profile-header {
@@ -36,24 +30,6 @@
             margin-bottom: 2rem;
             border-top: 4px solid var(--red-accent);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .avatar-container {
-            width: 130px;
-            height: 130px;
-            margin: 0 auto 1.5rem auto;
-            border-radius: 50%;
-            border: 3px solid var(--red-accent);
-            overflow: hidden;
-            background-color: #1a1d26;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 20px var(--red-glow);
-        }
-        .avatar-container img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
         }
         .badge {
             display: inline-block;
@@ -128,20 +104,11 @@
             margin-top: 1rem;
         }
         .btn-action:hover { opacity: 0.9; }
-        .social-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="profile-header">
-            <div class="avatar-container">
-                <!-- Profile Photo Placeholder / Action Shot -->
-                <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?w=400&auto=format&fit=crop&q=80" alt="Matty Ice #13">
-            </div>
             <span class="badge">⚾ The Rock Baseball Club • #13</span>
             <h1>Matthew "Matty Ice" Evans</h1>
             <p class="sub-heading">Utility / Infield / Pitcher | #13 | Summerlin, NV</p>
@@ -167,15 +134,6 @@
             <h3>🎥 Scouting Highlight Reel</h3>
             <div class="video-placeholder">
                 [Matty Ice #13 - Summerlin Game & Practice Highlights]
-            </div>
-        </div>
-
-        <div class="module-card">
-            <h3>🌐 Social & Recruiting Profiles</h3>
-            <div class="social-grid">
-                <a href="https://fieldlevel.com" target="_blank" class="btn-action" style="background-color: #2563eb; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);">FieldLevel Profile</a>
-                <a href="https://twitter.com" target="_blank" class="btn-action" style="background-color: #0284c7; box-shadow: 0 4px 20px rgba(2, 132, 199, 0.3);">Twitter / X</a>
-                <a href="https://hudl.com" target="_blank" class="btn-action" style="background-color: #ea580c; box-shadow: 0 4px 20px rgba(234, 88, 12, 0.3);">HUDL Highlight</a>
             </div>
         </div>
 
