@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matthew Evans | CoachingBio Authority Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --red-accent: #e53935;
+            --red-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --radius-module: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { 
+            background: linear-gradient(rgba(10,11,14,0.92), rgba(18,20,28,0.95)), url('https://images.unsplash.com/photo-1592656094267-764a45160876?w=1600&auto=format&fit=crop&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-light); 
+            line-height: 1.6; 
+            padding: 3rem 1rem; 
+        }
+        .container { max-width: 1050px; margin: 0 auto; }
+        .header {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            border-top: 4px solid var(--red-accent);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--red-accent);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .sub-heading { color: var(--text-muted); font-size: 1.1rem; font-weight: 600; margin-bottom: 1.5rem; }
+        .module-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: var(--radius-module);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .module-card h3 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1rem; border-left: 4px solid var(--red-accent); padding-left: 0.75rem; }
+        .btn-action {
+            display: block;
+            width: 100%;
+            background-color: var(--red-accent);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 20px var(--red-glow);
+            font-size: 1rem;
+            margin-top: 1rem;
+        }
+        .btn-action:hover { opacity: 0.9; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <span class="badge">🔥 Coach Authority Profile</span>
+            <h1>Matthew Evans</h1>
+            <p class="sub-heading">Las Vegas Branch</p>
+        </div>
+
+        <div class="module-card">
+            <h3>📅 Schedule & Calendar</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Book training sessions, workouts, or team meetings directly with Matthew Evans.</p>
+            <a href="https://tidycal.com" target="_blank" class="btn-action">Open Booking Calendar (TidyCal / Google)</a>
+        </div>
+
+        <div class="module-card">
+            <h3>💳 Secure Payments & Dues</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Pay monthly training dues, showcase fees, or private lesson packages securely.</p>
+            <a href="https://venmo.com" target="_blank" class="btn-action" style="background-color: #0084ff;">Pay via Venmo / Zelle / Stripe</a>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="../index.html" style="color: var(--text-muted); text-decoration: none; font-weight: 700;">← Back to CoachingBio Home</a>
+        </div>
+    </div>
+</body>
+</html>
