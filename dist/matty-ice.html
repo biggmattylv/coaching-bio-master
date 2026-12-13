@@ -7,116 +7,116 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #0a0b0e;
-            --bg-module: rgba(18, 20, 28, 0.85);
+            --bg-dark: #07080a;
+            --bg-module: rgba(18, 20, 28, 0.88);
             --red-accent: #e53935;
-            --red-glow: rgba(229, 57, 53, 0.3);
-            --gold-accent: #f59e0b;
+            --red-glow: rgba(229, 57, 53, 0.4);
+            --gold-accent: #ffb300;
             --text-light: #f3f4f6;
             --text-muted: #9ca3af;
-            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+            --border-thin: 1px solid rgba(255, 255, 255, 0.1);
             --radius-module: 16px;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
         
         body {
             background-color: #07080a;
-            background-image: linear-gradient(rgba(10, 11, 14, 0.88), rgba(18, 20, 28, 0.92)), url('https://images.unsplash.com/photo-1519766304817-4f37bda74a29?w=1600&auto=format&fit=crop&q=80');
-            background-repeat: no-repeat;
-            background-position: center center;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(30, 41, 59, 0.8) 0%, rgba(7, 8, 10, 0.98) 75%),
+                linear-gradient(135deg, rgba(229, 57, 53, 0.1) 0%, transparent 60%),
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 40px);
             background-attachment: fixed;
-            background-size: cover;
             color: var(--text-light);
             line-height: 1.6;
             padding: 2rem 1rem;
-            margin: 0;
+            min-height: 100vh;
         }
 
         .container {
-            max-width: 680px;
+            max-width: 780px;
             margin: 0 auto;
             width: 100%;
         }
         
         .profile-header {
             background-color: var(--bg-module);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: var(--border-thin);
             border-radius: var(--radius-module);
-            padding: 2.5rem 1.5rem;
+            padding: 3rem 2rem;
             text-align: center;
             margin-bottom: 2rem;
-            border-top: 4px solid var(--red-accent);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-top: 5px solid var(--red-accent);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
         }
         
         .avatar-container {
-            width: 130px;
-            height: 130px;
+            width: 140px;
+            height: 140px;
             margin: 0 auto 1.5rem auto;
             border-radius: 50%;
-            border: 3px solid var(--red-accent);
+            border: 4px solid var(--red-accent);
             overflow: hidden;
             background-color: #1a1d26;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 20px var(--red-glow);
+            box-shadow: 0 0 25px var(--red-glow);
         }
         .avatar-container img { width: 100%; height: 100%; object-fit: cover; }
         
         .badge {
             display: inline-block;
-            background: rgba(229, 57, 53, 0.15);
+            background: rgba(229, 57, 53, 0.2);
             color: var(--red-accent);
-            border: 1px solid rgba(229, 57, 53, 0.3);
-            padding: 0.4rem 1rem;
+            border: 1px solid rgba(229, 57, 53, 0.4);
+            padding: 0.4rem 1.2rem;
             border-radius: 50px;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-bottom: 1rem;
         }
         
-        h1 { font-size: 2.3rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
-        .sub-heading { color: var(--text-muted); font-size: 1.05rem; font-weight: 600; margin-bottom: 1.5rem; }
+        h1 { font-size: 2.6rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .sub-heading { color: var(--text-muted); font-size: 1.15rem; font-weight: 600; margin-bottom: 1.5rem; }
         
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
             margin-bottom: 2rem;
         }
         .metric-card {
             background-color: var(--bg-module);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
             border: var(--border-thin);
-            border-radius: 12px;
-            padding: 1.25rem;
+            border-radius: 14px;
+            padding: 1.5rem 1rem;
             text-align: center;
         }
-        .metric-value { font-size: 1.7rem; font-weight: 900; color: var(--gold-accent); margin-bottom: 0.25rem; }
-        .metric-label { font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+        .metric-value { font-size: 2rem; font-weight: 900; color: var(--gold-accent); margin-bottom: 0.25rem; }
+        .metric-label { font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
 
         .module-card {
             background-color: var(--bg-module);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
             border: var(--border-thin);
             border-radius: var(--radius-module);
-            padding: 2rem 1.5rem;
+            padding: 2.5rem 2rem;
             margin-bottom: 2rem;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.7);
         }
-        .module-card h3 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1rem; border-left: 4px solid var(--red-accent); padding-left: 0.75rem; }
+        .module-card h3 { font-size: 1.4rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.25rem; border-left: 4px solid var(--red-accent); padding-left: 0.75rem; }
         
         .video-placeholder {
-            background: rgba(26, 29, 38, 0.9);
+            background: rgba(26, 29, 38, 0.95);
             border: var(--border-thin);
             border-radius: 12px;
-            height: 280px;
+            height: 320px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -133,30 +133,30 @@
             color: white;
             text-align: center;
             text-decoration: none;
-            padding: 1rem;
+            padding: 1.1rem;
             border-radius: 8px;
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 4px 20px var(--red-glow);
-            font-size: 1rem;
-            margin-top: 1rem;
-            transition: opacity 0.2s;
+            box-shadow: 0 4px 25px var(--red-glow);
+            font-size: 1.05rem;
+            margin-top: 1.25rem;
+            transition: transform 0.2s;
         }
-        .btn-action:hover { opacity: 0.9; }
+        .btn-action:hover { transform: translateY(-2px); opacity: 0.95; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="profile-header">
             <div class="avatar-container">
-                <img src="https://images.unsplash.com/photo-1592656094267-764a45160876?w=400&auto=format&fit=crop&q=80" alt="Matty Ice">
+                <img src="https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=400&auto=format&fit=crop&q=80" alt="Matty Ice">
             </div>
             <span class="badge">⚾ Elite Athlete Scouting Profile</span>
             <h1>Matthew "Matty Ice" Evans</h1>
             <p class="sub-heading">Catcher / Infield | #13 • The Rock Baseball Club (Class of 2027)</p>
             <div style="margin-top: 1rem;">
-                <span style="background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); padding: 0.3rem 0.8rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">✔ Verified AI Pro Grade: Elite Tier</span>
+                <span style="background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.4); padding: 0.35rem 1rem; border-radius: 50px; font-weight: 700; font-size: 0.85rem;">✔ Verified AI Pro Grade: Elite Tier</span>
             </div>
         </div>
 
@@ -185,14 +185,14 @@
 
         <div class="module-card">
             <h3>🔗 Recruiting & Social Hub</h3>
-            <a href="https://fieldlevel.com" target="_blank" class="btn-action" style="background-color: #2563eb; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);">View FieldLevel Profile</a>
-            <a href="https://twitter.com" target="_blank" class="btn-action" style="background-color: #000000; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);">Follow on X (Twitter)</a>
+            <a href="https://fieldlevel.com" target="_blank" class="btn-action" style="background-color: #2563eb; box-shadow: 0 4px 20px rgba(37, 99, 235, 0.4);">View FieldLevel Profile</a>
+            <a href="https://twitter.com" target="_blank" class="btn-action" style="background-color: #000000; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);">Follow on X (Twitter)</a>
         </div>
 
         <div class="module-card">
             <h3>📞 Direct Contact & Inquiries</h3>
             <a href="mailto:me@mattysells.vegas" class="btn-action">Email Family / Management</a>
-            <a href="tel:7025550199" class="btn-action" style="background-color: rgba(26, 29, 38, 0.9); border: var(--border-thin);">Call / Text Guardian</a>
+            <a href="tel:7025550199" class="btn-action" style="background-color: rgba(26, 29, 38, 0.95); border: var(--border-thin);">Call / Text Guardian</a>
         </div>
     </div>
 </body>
