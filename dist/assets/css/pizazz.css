@@ -1,0 +1,86 @@
+/* CoachingBio Pizazz & Visual Polish Master Stylesheet */
+
+:root {
+    --neon-red: #ff1744;
+    --neon-gold: #ffb300;
+    --neon-glow-red: rgba(255, 23, 68, 0.4);
+    --neon-glow-gold: rgba(255, 179, 0, 0.4);
+    --carbon-dark: #07080a;
+    --carbon-card: #11131a;
+    --border-glow: 1px solid rgba(255, 23, 68, 0.3);
+}
+
+/* Pulsing CTA Buttons */
+.btn-action, .btn-submit {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-action::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%; width: 200%; height: 200%;
+    background: linear-gradient(60deg, transparent, rgba(255,255,255,0.15), transparent);
+    transform: rotate(45deg);
+    transition: 0.5s;
+    opacity: 0;
+}
+
+.btn-action:hover::after {
+    opacity: 1;
+    left: 100%;
+}
+
+.btn-action:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px var(--neon-glow-red);
+}
+
+/* Glowing Verified Badges */
+.verified-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 179, 0, 0.15);
+    color: var(--neon-gold);
+    border: 1px solid rgba(255, 179, 0, 0.4);
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px var(--neon-glow-gold);
+}
+
+/* Glassmorphism Cards */
+.module-card, .form-card, .profile-header, .pathway-card {
+    background: linear-gradient(145deg, rgba(18, 20, 28, 0.9), rgba(10, 11, 14, 0.95));
+    backdrop-filter: blur(10px);
+    border: var(--border-glow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.module-card:hover, .pathway-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 20px rgba(229, 57, 53, 0.15);
+}
+
+/* Highlight Video Player Mock */
+.video-embed-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    border: var(--border-thin);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+}
+
+.video-embed-container iframe {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    border: none;
+}
