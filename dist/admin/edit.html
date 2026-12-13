@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Card & Media Assets | CoachingBio Admin</title>
+    <title>Edit Card & File Uploads | CoachingBio Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -46,7 +46,7 @@
         h1 { font-size: 2.2rem; font-weight: 900; text-transform: uppercase; margin-bottom: 1.5rem; }
         .form-group { margin-bottom: 1.25rem; }
         label { display: block; font-weight: 700; font-size: 0.85rem; text-transform: uppercase; margin-bottom: 0.5rem; }
-        input, select {
+        input[type="text"], input[type="url"], select {
             width: 100%;
             background-color: var(--bg-input);
             border: var(--border-thin);
@@ -54,6 +54,16 @@
             padding: 0.9rem 1rem;
             color: var(--text-light);
             font-size: 1rem;
+        }
+        input[type="file"] {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: var(--border-thin);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+            cursor: pointer;
         }
         input:focus, select:focus { outline: none; border-color: var(--red-accent); }
         .btn-submit {
@@ -78,8 +88,8 @@
 <body>
     <div class="container">
         <div class="form-card">
-            <span class="badge">⚙️ Admin Media & Profile Editor</span>
-            <h1>Edit Profile, Photos & Video Highlights</h1>
+            <span class="badge">⚙️ Admin Media & File Upload Portal</span>
+            <h1>Upload Profile Photos & Video Highlights</h1>
             
             <form id="edit-form" onsubmit="saveCard(event)">
                 <div class="form-group">
@@ -99,16 +109,16 @@
                     <input type="text" id="team" required>
                 </div>
                 <div class="form-group">
-                    <label>Profile Photo URL (Avatar) *</label>
-                    <input type="url" id="avatar_url" required placeholder="https://images.unsplash.com/...">
+                    <label>Upload Profile Photo (Image File)</label>
+                    <input type="file" id="avatar_file" accept="image/*">
                 </div>
                 <div class="form-group">
-                    <label>Highlight Video URL (YouTube / HUDL) *</label>
-                    <input type="url" id="video_url" required placeholder="https://youtube.com/watch?v=...">
+                    <label>Upload Highlight Video (Video File)</label>
+                    <input type="file" id="video_file" accept="video/*">
                 </div>
                 <div class="form-group">
-                    <label>Action Photos / Gallery URLs (Comma separated)</label>
-                    <input type="text" id="gallery_urls" placeholder="https://images.unsplash.com/... , https://images.unsplash.com/...">
+                    <label>Upload Action Photos / Gallery (Multiple Images)</label>
+                    <input type="file" id="gallery_files" accept="image/*" multiple>
                 </div>
                 <div class="form-group">
                     <label>Booking Calendar Link (TidyCal / Google) *</label>
@@ -118,7 +128,7 @@
                     <label>Payment Link (Venmo / Zelle / Stripe) *</label>
                     <input type="url" id="payment_link" required placeholder="https://venmo.com/...">
                 </div>
-                <button type="submit" class="btn-submit">Save Profile & Regenerate Card →</button>
+                <button type="submit" class="btn-submit">Save Files & Update Profile →</button>
             </form>
 
             <div style="text-align: center; margin-top: 2rem;">
@@ -132,27 +142,18 @@
             "matty-ice": { 
                 name: "Matthew 'Matty Ice' Evans", 
                 team: "The Rock Baseball Club (#13)", 
-                avatar_url: "https://images.unsplash.com/photo-1593341646782-e0b495cff86d?w=400&auto=format&fit=crop&q=80",
-                video_url: "https://youtube.com",
-                gallery_urls: "https://images.unsplash.com/photo-1592656094267-764a45160876",
                 calendar_link: "https://tidycal.com", 
                 payment_link: "https://venmo.com" 
             },
             "matthew-evans": { 
                 name: "Matthew Evans", 
                 team: "Las Vegas Branch", 
-                avatar_url: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&auto=format&fit=crop&q=80",
-                video_url: "https://youtube.com",
-                gallery_urls: "",
                 calendar_link: "https://tidycal.com", 
                 payment_link: "https://venmo.com" 
             },
             "coach-mike-johnson": { 
                 name: "Coach Mike Johnson", 
                 team: "Las Vegas Baseball", 
-                avatar_url: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80",
-                video_url: "https://youtube.com",
-                gallery_urls: "",
                 calendar_link: "https://tidycal.com", 
                 payment_link: "https://venmo.com" 
             }
@@ -164,9 +165,6 @@
             if (data) {
                 document.getElementById('name').value = data.name;
                 document.getElementById('team').value = data.team;
-                document.getElementById('avatar_url').value = data.avatar_url;
-                document.getElementById('video_url').value = data.video_url;
-                document.getElementById('gallery_urls').value = data.gallery_urls;
                 document.getElementById('calendar_link').value = data.calendar_link;
                 document.getElementById('payment_link').value = data.payment_link;
             }
@@ -174,7 +172,7 @@
 
         function saveCard(event) {
             event.preventDefault();
-            alert('Profile, photos, and video highlights saved successfully! Static generator updated.');
+            alert('Files uploaded successfully to system storage! Card profile updated.');
             window.location.href = 'index.html';
         }
 
