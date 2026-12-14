@@ -14,26 +14,6 @@ funnels = [
         "cta_text": "Claim Your Digital Card ($50 Setup + $25/mo)",
         "bg_image": "/assets/baseball-field-1.jpg",
         "theme_color": "#e53935"
-    },
-    {
-        "slug": "seamless-gc-estimator",
-        "brand": "Seamless Flooring",
-        "title": "Commercial GC Multi-Family Flooring Estimator",
-        "headline": "Rapid Takeoffs & Reliable Turnkey Flooring for Las Vegas GCs",
-        "subheadline": "Servicing Ovation Contracting, Nevada HAND, Blanchard Hoffman & premier GCs across Clark County.",
-        "cta_text": "Request GC Bid / Takeoff",
-        "bg_image": "/assets/baseball-field-2.jpg",
-        "theme_color": "#f59e0b"
-    },
-    {
-        "slug": "mmg-painting-audit",
-        "brand": "MMG Painting & Contracting",
-        "title": "Commercial Property Paint & Restoration Audit",
-        "headline": "Protect & Enhance Commercial Assets with Professional Coatings",
-        "subheadline": "Exterior sun protection, durable interiors, and rapid-turn multi-family maintenance across Las Vegas.",
-        "cta_text": "Schedule Commercial Property Audit",
-        "bg_image": "/assets/baseball-field-3.jpg",
-        "theme_color": "#2563eb"
     }
 ]
 
@@ -191,11 +171,8 @@ for f in funnels:
     html = html.replace("SUBHEADLINE_PLACEHOLDER", f["subheadline"])
     html = html.replace("CTA_TEXT_PLACEHOLDER", f["cta_text"])
     
-    # Write to dist/slug/index.html AND dist/slug.html so both URL structures resolve correctly on Netlify
     with open(os.path.join(slug_dir, 'index.html'), 'w', encoding='utf-8') as out:
         out.write(html)
     with open(os.path.join(dist_dir, slug + '.html'), 'w', encoding='utf-8') as out:
         out.write(html)
-    print(f"Generated robust client connection funnel for {slug}")
-
-print("All automated lead generation funnels re-compiled successfully.")
+    print(f"Generated CoachingBio funnel for {slug}")
