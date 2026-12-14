@@ -1,5 +1,4 @@
 import os
-import json
 
 root_dir = '/home/sophie-msvegas/coaching-bio-master'
 dist_dir = os.path.join(root_dir, 'dist')
@@ -13,7 +12,7 @@ funnels = [
         "headline": "Get Your Athlete Recruited with a Professional ESPN-Style Scouting Card",
         "subheadline": "Instant mobile-optimized digital authority cards for elite high school baseball & sports athletes.",
         "cta_text": "Claim Your Digital Card ($50 Setup + $25/mo)",
-        "bg_image": "assets/baseball-field-1.jpg",
+        "bg_image": "/assets/baseball-field-1.jpg",
         "theme_color": "#e53935"
     },
     {
@@ -23,7 +22,7 @@ funnels = [
         "headline": "Rapid Takeoffs & Reliable Turnkey Flooring for Las Vegas GCs",
         "subheadline": "Servicing Ovation Contracting, Nevada HAND, Blanchard Hoffman & premier GCs across Clark County.",
         "cta_text": "Request GC Bid / Takeoff",
-        "bg_image": "assets/baseball-field-2.jpg",
+        "bg_image": "/assets/baseball-field-2.jpg",
         "theme_color": "#f59e0b"
     },
     {
@@ -33,7 +32,7 @@ funnels = [
         "headline": "Protect & Enhance Commercial Assets with Professional Coatings",
         "subheadline": "Exterior sun protection, durable interiors, and rapid-turn multi-family maintenance across Las Vegas.",
         "cta_text": "Schedule Commercial Property Audit",
-        "bg_image": "assets/baseball-field-3.jpg",
+        "bg_image": "/assets/baseball-field-3.jpg",
         "theme_color": "#2563eb"
     }
 ]
@@ -55,7 +54,7 @@ funnel_template = """<!DOCTYPE html>
         }}
         * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }}
         body {{
-            background: linear-gradient(rgba(10, 11, 14, 0.9), rgba(10, 11, 14, 0.95)), url('../BG_IMAGE_PLACEHOLDER') center/cover no-repeat fixed;
+            background: linear-gradient(rgba(10, 11, 14, 0.9), rgba(10, 11, 14, 0.95)), url('BG_IMAGE_PLACEHOLDER') center/cover no-repeat fixed;
             color: var(--text-light);
             min-height: 100vh;
             display: flex;
@@ -180,7 +179,8 @@ funnel_template = """<!DOCTYPE html>
 
 for f in funnels:
     slug = f["slug"]
-    os.makedirs(os.path.join(dist_dir, slug), exist_ok=True)
+    slug_dir = os.path.join(dist_dir, slug)
+    os.makedirs(slug_dir, exist_ok=True)
     
     html = funnel_template
     html = html.replace("TITLE_PLACEHOLDER", f["title"])
@@ -191,10 +191,11 @@ for f in funnels:
     html = html.replace("SUBHEADLINE_PLACEHOLDER", f["subheadline"])
     html = html.replace("CTA_TEXT_PLACEHOLDER", f["cta_text"])
     
+    # Write to dist/slug/index.html AND dist/slug.html so both URL structures resolve correctly on Netlify
+    with open(os.path.join(slug_dir, 'index.html'), 'w', encoding='utf-8') as out:
+        out.write(html)
     with open(os.path.join(dist_dir, slug + '.html'), 'w', encoding='utf-8') as out:
         out.write(html)
-    with open(os.path.join(dist_dir, slug, 'index.html'), 'w', encoding='utf-8') as out:
-        out.write(html)
-    print(f"Generated client connection funnel: {slug}")
+    print(f"Generated robust client connection funnel for {slug}")
 
-print("All automated lead generation funnels compiled successfully.")
+print("All automated lead generation funnels re-compiled successfully.")
