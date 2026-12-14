@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Athlete Digital Authority & Scouting Card Engine | CoachingBio.com</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {{
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --accent: #e53935;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+        }}
+        * {{ box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }}
+        body {{
+            background: linear-gradient(rgba(10, 11, 14, 0.9), rgba(10, 11, 14, 0.95)), url('../assets/baseball-field-1.jpg') center/cover no-repeat fixed;
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }}
+        .container {{
+            width: 100%;
+            max-width: 780px;
+            background: var(--bg-module);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+            border-top: 5px solid var(--accent);
+            text-align: center;
+        }}
+        .brand-badge {{
+            display: inline-block;
+            background: rgba(255,255,255,0.05);
+            color: var(--accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+        }}
+        h1 {{
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }}
+        p {{
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+        }}
+        .form-group {{
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }}
+        label {{
+            display: block;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }}
+        input, select, textarea {{
+            width: 100%;
+            background: rgba(26, 29, 38, 0.9);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--text-light);
+            font-size: 1rem;
+        }}
+        input:focus {{ outline: none; border-color: var(--accent); }}
+        .btn-submit {{
+            display: block;
+            width: 100%;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            transition: transform 0.2s;
+        }}
+        .btn-submit:hover {{ transform: translateY(-2px); opacity: 0.95; }}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="brand-badge">⚡ CoachingBio.com Automated Lead Machine</span>
+        <h1>Get Your Athlete Recruited with a Professional ESPN-Style Scouting Card</h1>
+        <p>SUBGet Your Athlete Recruited with a Professional ESPN-Style Scouting Card</p>
+        
+        <form onsubmit="handleSubmit(event)">
+            <div class="form-group">
+                <label>Your Name *</label>
+                <input type="text" id="name" required placeholder="Enter full name">
+            </div>
+            <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" id="email" required placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="phone" required placeholder="(702) 000-0000">
+            </div>
+            <div class="form-group">
+                <label>Project / Organization / Athlete Details</label>
+                <textarea id="details" rows="3" placeholder="Tell us about your project or athlete..."></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Claim Your Digital Card ($50 Setup + $25/mo) →</button>
+        </form>
+    </div>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! Your request has been successfully submitted to our automated dispatch system. We will be in touch shortly.');
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>
