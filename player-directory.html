@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoachingBio Player Directory | Elite MLB Superstars</title>
+    <title>Player Directory | CoachingBio.com</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -12,297 +12,74 @@
             --bg-module: #12141c;
             --accent-primary: #e53935;
             --gold-accent: #f59e0b;
-            --dodger-blue: #005a9c;
-            --orange-team: #f97316;
-            --yankees-blue: #0c2340;
-            --padres-gold: #ffb81c;
             --text-light: #f3f4f6;
             --text-muted: #9ca3af;
-            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-        body {
-            background: linear-gradient(rgba(10,11,14,0.92), rgba(18,20,28,0.95)), url('https://images.unsplash.com/photo-1592656094267-764a45160876?w=1600&auto=format&fit=crop&q=80') no-repeat center center fixed;
-            background-size: cover;
-            color: var(--text-light);
-            min-height: 100vh;
-            padding: 3rem 1rem;
-        }
+        body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; padding: 2rem 1rem; }
         .container { max-width: 1200px; margin: 0 auto; }
         .hero { text-align: center; margin-bottom: 3rem; }
-        .badge-pro {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            padding: 0.4rem 1.2rem;
-            border-radius: 50px;
-            font-weight: 800;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 1rem;
-        }
         h1 { font-size: 2.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
         h1 span { color: #10b981; }
-        .subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
-
-        .nav-tabs-custom { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-        .tab-btn {
-            background: var(--bg-module);
-            border: var(--border-thin);
-            color: var(--text-light);
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-weight: 800;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        .tab-btn.active { background: #10b981; border-color: #10b981; color: white; }
-        .tab-btn:hover { background: rgba(255,255,255,0.1); color: white; }
-
-        .profile-card {
-            background-color: var(--bg-module);
-            border: var(--border-thin);
-            border-radius: 16px;
-            padding: 1.8rem;
-            margin-bottom: 1.5rem;
-            transition: transform 0.2s, box-shadow 0.2s;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .profile-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
-        
-        .border-dodger { border-left: 5px solid var(--dodger-blue); }
-        .border-orange { border-left: 5px solid var(--orange-team); }
-        .border-yankees { border-left: 5px solid var(--yankees-blue); }
-        .border-gold { border-left: 5px solid var(--padres-gold); }
-
-        .card-header-flex { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
-        .avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-thin); }
-        .profile-info h3 { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.2rem; }
-        .profile-info p { font-size: 0.8rem; color: var(--gold-accent); font-weight: 700; text-transform: uppercase; margin-bottom: 0; }
-        
-        .tag-team { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 1rem; }
-        
-        .btn-view {
-            display: block;
-            width: 100%;
-            background: rgba(255,255,255,0.08);
-            border: var(--border-thin);
-            color: white;
-            padding: 0.7rem;
-            border-radius: 8px;
-            font-weight: 800;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            text-align: center;
-            text-decoration: none;
-            transition: background 0.2s;
-        }
-        .btn-view:hover { background: rgba(255,255,255,0.18); color: white; }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; }
+        .profile-card { background: var(--bg-module); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; height: 100%; transition: transform 0.2s; border-left: 4px solid #10b981; }
+        .profile-card:hover { transform: translateY(-5px); border-color: #10b981; }
+        .nav-links { text-align: center; margin-bottom: 2rem; }
+        .nav-links a { color: #10b981; text-decoration: none; margin: 0 1rem; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="hero">
-            <span class="badge-pro">⚡ MLB Superstar Showcase Directory</span>
-            <h1>Elite MLB <span>Player Samples</span></h1>
-            <p class="subtitle">Explore professional digital authority profiles showcasing current MLB superstars.</p>
+        <div class="nav-links">
+            <a href="index.html">← Home</a>
+            <a href="samples.html">Elite Sample Showcase</a>
+            <a href="directory.html">Coach Directory</a>
+            <a href="generator.html">Free Builder</a>
+            <a href="generator-pro.html">Pro AI Builder</a>
         </div>
-
-        <div class="nav-tabs-custom">
-            <a href="directory.html" class="tab-btn">🏛️ MLB Coaches (Sample)</a>
-            <a href="player-directory.html" class="tab-btn active">⚾ MLB Players (Sample)</a>
-            <a href="generator.html" class="tab-btn" style="background: #10b981; border: none;">⚡ Build Your Card</a>
-            <a href="dashboard.html" class="tab-btn" style="background: #2563eb; border: none;">📊 Dashboard</a>
+        <div class="hero">
+            <h1>Player <span>Directory</span></h1>
+            <p class="subtitle">Live verified athlete and player recruiting profiles.</p>
         </div>
 
         <div class="row" id="player-directory-grid">
-            <!-- Shohei Ohtani (Sample) -->
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="profile-card border-dodger">
-                    <div class="card-header-flex">
-                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">⚾</div>
-                        <div class="profile-info">
-                            <h3>Shohei Ohtani (Sample)</h3>
-                            <p>DH / P • 50/50 MVP</p>
-                        </div>
-                    </div>
-                    <span class="tag-team">Los Angeles Dodgers • Dodgers Blue</span>
-                    <a href="card-template.html?id=player_ohtani" class="btn-view" style="background: var(--dodger-blue);">View Pro Profile →</a>
-                </div>
-            </div>
-
-            <!-- Aaron Judge (Sample) -->
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="profile-card border-yankees">
-                    <div class="card-header-flex">
-                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">⚾</div>
-                        <div class="profile-info">
-                            <h3>Aaron Judge (Sample)</h3>
-                            <p>CF / RF • AL MVP Captain</p>
-                        </div>
-                    </div>
-                    <span class="tag-team">New York Yankees • Yankees Navy</span>
-                    <a href="card-template.html?id=player_judge" class="btn-view" style="background: var(--yankees-blue);">View Pro Profile →</a>
-                </div>
-            </div>
-
-            <!-- Mookie Betts (Sample) -->
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="profile-card border-dodger">
-                    <div class="card-header-flex">
-                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">⚾</div>
-                        <div class="profile-info">
-                            <h3>Mookie Betts (Sample)</h3>
-                            <p>INF / OF • World Champion</p>
-                        </div>
-                    </div>
-                    <span class="tag-team">Los Angeles Dodgers • Dodgers Blue</span>
-                    <a href="card-template.html?id=player_betts" class="btn-view" style="background: var(--dodger-blue);">View Pro Profile →</a>
-                </div>
-            </div>
-
-            <!-- Fernando Tatis Jr. (Sample) -->
-            <div class="col-md-6 col-lg-3 mb-4">
-                <div class="profile-card border-gold">
-                    <div class="card-header-flex">
-                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">⚾</div>
-                        <div class="profile-info">
-                            <h3>Fernando Tatis Jr. (Sample)</h3>
-                            <p>RF • Gold Glove Superstar</p>
-                        </div>
-                    </div>
-                    <span class="tag-team">San Diego Padres • City Connect Gold</span>
-                    <a href="card-template.html?id=player_tatis" class="btn-view" style="background: var(--padres-gold); color: #000;">View Pro Profile →</a>
-                </div>
-            </div>
+            <!-- Dynamic live user cards injected here -->
         </div>
     </div>
-    <script>
-        const samplePlayers = {
-            "player_ohtani": {
-                id: "player_ohtani",
-                type: "Player",
-                name: "Shohei Ohtani (Sample)",
-                pos: "DH / Pitcher • #17",
-                team: "Los Angeles Dodgers",
-                s1Label: "Exit Velo",
-                s1Val: "119.2 MPH",
-                s2Label: "Home Runs",
-                s2Val: "54 HR",
-                s3Label: "Stolen Bases",
-                s3Val: "59 SB",
-                gpa: "Unanimous",
-                sat: "MVP 2024",
-                ncaa: "MLB-GOAT-17",
-                bio: "Unanimous National League MVP and founder of the 50/50 club. Elite two-way superstar redefining modern baseball excellence.",
-                photo: "",
-                video: "https://youtube.com",
-                top8: "Dave Roberts, Mookie Betts, Freddie Freeman, Yoshinobu Yamamoto, Clayton Kershaw, Will Smith, Tyler Glasnow, Max Muncy",
-                updated: "12/15/2026"
-            },
-            "player_judge": {
-                id: "player_judge",
-                type: "Player",
-                name: "Aaron Judge (Sample)",
-                pos: "Center Field • #99",
-                team: "New York Yankees",
-                s1Label: "Exit Velo",
-                s1Val: "121.1 MPH",
-                s2Label: "OPS",
-                s2Val: "1.159",
-                s3Label: "Home Runs",
-                s3Val: "58 HR",
-                gpa: "Captain",
-                sat: "MVP 2024",
-                ncaa: "NYY-CAPTAIN-99",
-                bio: "The undisputed titan of Major League Baseball. Power hitter and defensive stalwart leading the New York Yankees with unmatched authority.",
-                photo: "",
-                video: "https://youtube.com",
-                top8: "Aaron Boone, Juan Soto, Giancarlo Stanton, Gerrit Cole, Anthony Rizzo, Jazz Chisholm Jr., Carlos Rodon, Anthony Volpe",
-                updated: "12/15/2026"
-            },
-            "player_betts": {
-                id: "player_betts",
-                type: "Player",
-                name: "Mookie Betts (Sample)",
-                pos: "Infield / Outfield • #50",
-                team: "Los Angeles Dodgers",
-                s1Label: "Batting Avg",
-                s1Val: ".304",
-                s2Label: "Gold Gloves",
-                s2Val: "6x GG",
-                s3Label: "World Series",
-                s3Val: "2x Champ",
-                gpa: "All-Star",
-                sat: "Elite",
-                ncaa: "LAD-MV-50",
-                bio: "Versatile, elite-tier baseball savant. Exceptional defensive range, plate discipline, and multiple World Series rings.",
-                photo: "",
-                video: "https://youtube.com",
-                top8: "Dave Roberts, Shohei Ohtani, Freddie Freeman, Yoshinobu Yamamoto, Clayton Kershaw, Will Smith, Tyler Glasnow, Max Muncy",
-                updated: "12/15/2026"
-            },
-            "player_tatis": {
-                id: "player_tatis",
-                type: "Player",
-                name: "Fernando Tatis Jr. (Sample)",
-                pos: "Right Field • #23",
-                team: "San Diego Padres",
-                s1Label: "Sprint Speed",
-                s1Val: "29.8 ft/s",
-                s2Label: "Arm Strength",
-                s2Val: "99 MPH",
-                s3Label: "Gold Gloves",
-                s3Val: "Platinum",
-                gpa: "Electric",
-                sat: "All-Star",
-                ncaa: "SDP-ELITE-23",
-                bio: "Electrifying five-tool superstar with unmatched athleticism, Gold Glove defense, and game-changing power in San Diego.",
-                photo: "",
-                video: "https://youtube.com",
-                top8: "Manny Machado, Yu Darvish, Jackson Merrill, Ha-Seong Kim, Luis Arraez, Xander Bogaerts, Dylan Cease, Joe Musgrove",
-                updated: "12/15/2026"
-            }
-        };
-        const existing = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
-        // Merge sample players
-        localStorage.setItem('coachingbio_saved_cards', JSON.stringify({...existing, ...samplePlayers}));
-    </script>
 
     <script>
         window.addEventListener('DOMContentLoaded', () => {
             const savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
             const grid = document.getElementById('player-directory-grid');
             
+            let count = 0;
             Object.keys(savedCards).forEach(key => {
                 const c = savedCards[key];
-                if (c.type === 'Player' && !key.startsWith('player_')) {
+                if (c.type === 'Player') {
+                    count++;
                     const cardHtml = `
                         <div class="col-md-6 col-lg-3 mb-4">
-                            <div class="profile-card border-dodger" style="border-left: 5px solid #10b981;">
-                                <div class="card-header-flex">
-                                    <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary" style="width:70px;height:70px;border-radius:50%;">⚾</div>
-                                    <div class="profile-info">
-                                        <h3>${c.name}</h3>
-                                        <p>${c.pos}</p>
-                                    </div>
-                                </div>
-                                <span class="tag-team">${c.team} • Live Verified</span>
-                                <a href="card-template.html?id=${key}" class="btn-view" style="background: #10b981;">View Live Profile →</a>
+                            <div class="profile-card">
+                                <h4 class="text-white">${c.name}</h4>
+                                <p class="text-muted small mb-2">${c.pos}</p>
+                                <span class="badge bg-success text-white mb-3" style="font-size:0.7rem;">LIVE VERIFIED</span>
+                                <a href="card-template.html?id=${key}" class="btn btn-sm btn-success w-100 fw-bold text-uppercase" style="background: #10b981; border:none;">View Profile →</a>
                             </div>
                         </div>
                     `;
                     grid.innerHTML += cardHtml;
                 }
             });
+
+            if (count === 0) {
+                grid.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <p class="text-muted">No custom player cards created yet.</p>
+                        <a href="generator.html" class="btn btn-success fw-bold text-uppercase" style="background:#10b981; border:none;">Create Your Free Card Now →</a>
+                    </div>
+                `;
+            }
         });
     </script>
-
 </body>
 </html>
