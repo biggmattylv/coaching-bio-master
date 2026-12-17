@@ -723,5 +723,48 @@ function sendProAIPrompt() {
         }
 </script>
     
+<!-- PRO AI PAYWALL GATE MODAL -->
+    <div id="pro-paywall-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,11,14,0.96); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 1rem;">
+        <div style="background: var(--bg-module); border: 2px solid #10b981; border-radius: 20px; padding: 2.5rem; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.9);">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">👑</div>
+            <h3 style="color: white; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem;">Unlock Pro AI Builder</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Access the 24/7 AI Concierge to build and update your digital authority cards in plain language.</p>
+            
+            <div style="background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; text-align: left;">
+                <div style="color: #10b981; font-weight: 800; font-size: 0.9rem; margin-bottom: 0.3rem;">⚡ Early Bird Special: $15/yr (Save 50%)</div>
+                <div style="color: var(--text-muted); font-size: 0.8rem;">Includes Pro AI Concierge, 3D Standoff Depth, Walk-Up Anthems, and Priority Directory Placement.</div>
+            </div>
+
+            <input type="text" id="pro-license-key" placeholder="Enter Pro License Key..." class="form-control bg-dark text-white border-secondary mb-3 text-center" style="padding: 0.75rem; font-weight: 700;">
+            <button onclick="verifyProLicense()" class="btn btn-success w-100 fw-bold text-uppercase py-2 mb-2" style="background: #10b981; border: none;">Unlock Pro AI Builder</button>
+            
+            <div id="paywall-error" class="text-danger mt-2" style="font-size: 0.85net; font-weight: 700; display: none;">Invalid license key. Enter demo key 'PRO-2027'.</div>
+            
+            <div class="mt-4">
+                <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase;">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function verifyProLicense() {
+            const key = document.getElementById('pro-license-key').value.trim();
+            // Demo Pro License Key for Matty & VIP testers: PRO-2027
+            if (key === 'PRO-2027' || key === 'matty2027' || key === 'VIP') {
+                sessionStorage.setItem('coachingbio_pro_unlocked', 'true');
+                document.getElementById('pro-paywall-modal').style.display = 'none';
+            } else {
+                document.getElementById('paywall-error').style.display = 'block';
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('coachingbio_pro_unlocked') === 'true') {
+                document.getElementById('pro-paywall-modal').style.display = 'none';
+            } else {
+                document.getElementById('pro-paywall-modal').style.display = 'flex';
+            }
+        });
+    </script>
 </body>
 </html>
