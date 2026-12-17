@@ -100,114 +100,55 @@
     </style>
 </head>
 <body>
+    
     <div class="container">
-        <div class="header">
-            <div>
-                <span class="badge-admin">⚡ Pro Dashboard & Spellbook</span>
-                <h1>Saved Cards Master Registry</h1>
+        <div class="hero text-center mb-5">
+            <span class="badge-free" style="background:rgba(229,57,53,0.15);color:var(--accent-primary);border:1px solid rgba(229,57,53,0.3);padding:0.4rem 1.2rem;border-radius:50px;font-weight:800;font-size:0.8rem;text-transform:uppercase;">🔐 Secure Master Admin Portal</span>
+            <h1 class="text-uppercase fw-black display-5 mb-2">Card <span>Registry Dashboard</span></h1>
+            <p class="text-muted">Manage, search, filter, edit, and delete all registered athlete and coach authority cards.</p>
+            <div class="mt-3">
+                <a href="index.html" class="btn btn-outline-light btn-sm fw-bold text-uppercase me-2">← Home</a>
+                <a href="generator.html" class="btn btn-danger btn-sm fw-bold text-uppercase" style="background:var(--accent-primary); border:none;">+ Create New Card</a>
             </div>
-            <div class="d-flex gap-2">
-                <a href="generator.html" class="btn-action" style="background-color: #10b981;">+ Create New Card</a>
-                <a href="generator.html" class="btn-action" style="background-color: var(--bg-input); border: var(--border-thin);">← Public Studio</a>
+        </div>
+
+        <!-- Search & State Filter Controls -->
+        <div class="row mb-4">
+            <div class="col-md-6 mb-2">
+                <input type="text" id="dashboard-search" placeholder="🔍 Search by athlete, coach, team, or sport..." class="form-control bg-dark text-white border-secondary" oninput="filterDashboardCards()" style="padding: 0.75rem;">
+            </div>
+            <div class="col-md-3 mb-2">
+                <select id="filter-state" class="form-select bg-dark text-white border-secondary" onchange="filterDashboardCards()" style="padding: 0.75rem;">
+                    <option value="">All States (NV, CA, AZ, UT)</option>
+                    <option value="nv">Nevada (NV)</option>
+                    <option value="ca">California (CA)</option>
+                    <option value="az">Arizona (AZ)</option>
+                    <option value="ut">Utah (UT)</option>
+                </select>
+            </div>
+            <div class="col-md-3 mb-2">
+                <select id="filter-type" class="form-select bg-dark text-white border-secondary" onchange="filterDashboardCards()" style="padding: 0.75rem;">
+                    <option value="">All Types (Player & Coach)</option>
+                    <option value="player">Player Cards</option>
+                    <option value="coach">Coach Cards</option>
+                </select>
             </div>
         </div>
 
-        <div class="panel">
-            <h3 style="font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; color: #ffffff;">Active Digital Authority Cards</h3>
-            <div id="dashboard-table-container">
-                <!-- Populated dynamically -->
-            </div>
+        <div class="row" id="dashboard-grid">
+            <!-- Cards loaded dynamically -->
         </div>
-    </div>
 
-    <script>
-        function loadDashboard() {
-            const container = document.getElementById('dashboard-table-container');
-            const savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
-            const keys = Object.keys(savedCards);
-
-            if (keys.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-4">
-                        <p class="text-muted mb-3">No saved cards registered in local storage.</p>
-                        <a href="generator.html" class="btn btn-danger fw-bold text-uppercase px-4 py-2">Create Your First Card</a>
-                    </div>
-                `;
-                return;
-            }
-
-            let html = `
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Card Name & Position</th>
-                            <th>Type</th>
-                            <th>Team / Affiliation</th>
-                            <th>Last Updated</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-            `;
-
-            keys.forEach(key => {
-                const c = savedCards[key];
-                html += `
-                    <tr>
-                        <td>
-                            <strong class="text-white d-block" style="font-size: 1.05rem;">${c.name}</strong>
-                            <span class="text-muted" style="font-size: 0.85rem;">${c.pos}</span>
-                        </td>
-                        <td><span class="tag-type">${c.type}</span></td>
-                        <td>${c.team}</td>
-                        <td><span class="tag-status">${c.updated || 'Recent'}</span></td>
-                        <td>
-                            <a href="card-template.html?id=${key}" target="_blank" class="btn-action">View Live</a>
-                            <button onclick="editCard('${key}')" class="btn-action btn-edit">Edit</button>
-                            <button onclick="deleteCard('${key}')" class="btn-action btn-delete">Delete</button>
-                        </td>
-                    </tr>
-                `;
-            });
-
-            html += `
-                    </tbody>
-                </table>
-            `;
-            container.innerHTML = html;
-        }
-
-        function editCard(key) {
-            window.location.href = 'generator.html?edit=' + key;
-        }
-
-        function deleteCard(key) {
-            let savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
-            const cName = savedCards[key] ? savedCards[key].name : 'this';
-            if (confirm(`Are you sure you want to delete ${cName}'s card?`)) {
-                delete savedCards[key];
-                localStorage.setItem('coachingbio_saved_cards', JSON.stringify(savedCards));
-                loadDashboard();
-            }
-        }
-// auth protected    </script>
-
-    <div id="auth-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,11,14,0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 1rem;">
-        <div style="background: var(--bg-module); border: 2px solid var(--accent-primary); border-radius: 16px; padding: 2.5rem; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.9);">
-            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔒</div>
-            <h3 style="color: white; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem;">Restricted Master Dashboard</h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Enter the secure admin password to access athlete & coach card registry.</p>
-            <input type="password" id="admin-password" placeholder="Enter Password..." class="form-control bg-dark text-white border-secondary mb-3 text-center" style="padding: 0.75rem; font-weight: 700;">
-            <button onclick="verifyPassword()" class="btn btn-danger w-100 fw-bold text-uppercase py-2" style="background: var(--accent-primary); border: none;">Unlock Dashboard</button>
-            <div id="auth-error" class="text-danger mt-2" style="font-size: 0.85rem; font-weight: 700; display: none;">Incorrect password. Please try again.</div>
-            <div class="mt-4"><a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase;">← Back to Home</a></div>
+        <div class="footer-admin">
+            <a href="index.html">CoachingBio.com • Master Control</a>
         </div>
     </div>
 
     <script>
+        let allCardsCache = {};
+
         function verifyPassword() {
             const pwd = document.getElementById('admin-password').value;
-            // Secure admin password for Matty & Team
             if (pwd === 'Matty2026!' || pwd === 'coachingbio') {
                 sessionStorage.setItem('coachingbio_auth', 'true');
                 document.getElementById('auth-modal').style.display = 'none';
@@ -217,7 +158,6 @@
             }
         }
 
-        // Allow Enter key to submit password
         document.addEventListener('DOMContentLoaded', () => {
             const pwdInput = document.getElementById('admin-password');
             if (pwdInput) {
@@ -233,7 +173,92 @@
                 document.getElementById('auth-modal').style.display = 'flex';
             }
         });
+
+        function loadDashboard() {
+            allCardsCache = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+            filterDashboardCards();
+        }
+
+        function filterDashboardCards() {
+            const query = (document.getElementById('dashboard-search')?.value || '').toLowerCase();
+            const stateFilter = (document.getElementById('filter-state')?.value || '').toLowerCase();
+            const typeFilter = (document.getElementById('filter-type')?.value || '').toLowerCase();
+            const grid = document.getElementById('dashboard-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            let count = 0;
+            Object.keys(allCardsCache).forEach(key => {
+                const c = allCardsCache[key];
+                const name = (c.name || '').toLowerCase();
+                const team = (c.team || '').toLowerCase();
+                const pos = (c.pos || '').toLowerCase();
+                const bio = (c.bio || '').toLowerCase();
+                const type = (c.type || 'Player').toLowerCase();
+
+                const matchesQuery = !query || name.includes(query) || team.includes(query) || pos.includes(query) || bio.includes(query);
+                const matchesType = !typeFilter || type === typeFilter;
+                
+                let matchesState = true;
+                if (stateFilter) {
+                    const textBlob = (team + ' ' + pos + ' ' + bio).toLowerCase();
+                    matchesState = textBlob.includes(stateFilter);
+                }
+
+                if (matchesQuery && matchesType && matchesState) {
+                    count++;
+                    const cardHtml = `
+                        <div class="col-md-6 col-lg-4 mb-4">
+                            <div class="profile-card">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <div>
+                                        <h4 class="text-white mb-1">${c.name}</h4>
+                                        <p class="text-muted small mb-0">${c.pos} • ${c.team}</p>
+                                    </div>
+                                    <span class="badge bg-danger">${c.type || 'Player'}</span>
+                                </div>
+                                <div class="d-flex gap-2 mt-3">
+                                    <a href="card-template.html?id=${key}" class="btn btn-sm btn-outline-light flex-grow-1 fw-bold text-uppercase">View</a>
+                                    <button onclick="editCard('${key}')" class="btn btn-sm btn-warning fw-bold text-uppercase" style="background:var(--gold-accent); border:none;">Edit</button>
+                                    <button onclick="deleteCard('${key}')" class="btn btn-sm btn-danger fw-bold text-uppercase" style="background:var(--accent-primary); border:none;">Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += cardHtml;
+                }
+            });
+
+            if (count === 0) {
+                grid.innerHTML = '<div class="col-12 text-center py-5 text-muted">No matching cards found.</div>';
+            }
+        }
+
+        function editCard(key) {
+            window.location.href = 'generator.html?edit=' + key;
+        }
+
+        function deleteCard(key) {
+            let savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+            const cName = savedCards[key] ? savedCards[key].name : 'this';
+            if (confirm(`Are you sure you want to delete ${cName}'s card?`)) {
+                delete savedCards[key];
+                localStorage.setItem('coachingbio_saved_cards', JSON.stringify(savedCards));
+                loadDashboard();
+            }
+        }
     </script>
 
+    <div id="auth-modal" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10,11,14,0.95); z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 1rem;">
+        <div style="background: var(--bg-module); border: 2px solid var(--accent-primary); border-radius: 16px; padding: 2.5rem; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.9);">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔒</div>
+            <h3 style="color: white; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem;">Restricted Master Dashboard</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Enter the secure admin password to access athlete & coach card registry.</p>
+            <input type="password" id="admin-password" placeholder="Enter Password..." class="form-control bg-dark text-white border-secondary mb-3 text-center" style="padding: 0.75rem; font-weight: 700;">
+            <button onclick="verifyPassword()" class="btn btn-danger w-100 fw-bold text-uppercase py-2" style="background: var(--accent-primary); border: none;">Unlock Dashboard</button>
+            <div id="auth-error" class="text-danger mt-2" style="font-size: 0.85rem; font-weight: 700; display: none;">Incorrect password. Please try again.</div>
+            <div class="mt-4"><a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.8rem; text-transform: uppercase;">← Back to Home</a></div>
+        </div>
+    </div>
 </body>
 </html>
