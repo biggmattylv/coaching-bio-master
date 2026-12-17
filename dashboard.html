@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoachingBio Pro Dashboard | Master Card Registry</title>
+    <title>Master Registry Dashboard | CoachingBio.com</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
@@ -12,113 +12,77 @@
             --bg-module: #12141c;
             --bg-input: #1a1d26;
             --accent-primary: #e53935;
-            --accent-glow: rgba(229, 57, 53, 0.3);
             --gold-accent: #f59e0b;
-            --green-accent: #10b981;
             --text-light: #f3f4f6;
             --text-muted: #9ca3af;
             --border-thin: 1px solid rgba(255, 255, 255, 0.1);
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
-        body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; padding: 2.5rem 1rem; }
-        .container { max-width: 1100px; margin: 0 auto; }
+        body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; padding: 2rem 1rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
         
-        .header {
-            background-color: var(--bg-module);
-            border: var(--border-thin);
-            border-radius: 16px;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            border-top: 4px solid var(--accent-primary);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-        .badge-admin {
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .badge-free {
             display: inline-block;
             background: rgba(229, 57, 53, 0.15);
             color: var(--accent-primary);
             border: 1px solid rgba(229, 57, 53, 0.3);
-            padding: 0.4rem 1rem;
+            padding: 0.4rem 1.2rem;
             border-radius: 50px;
             font-weight: 800;
             font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 0.75rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
         }
-        h1 { font-size: 2.2rem; font-weight: 900; text-transform: uppercase; }
+        h1 { font-size: 2.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        h1 span { color: var(--accent-primary); }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
 
-        .panel {
-            background-color: var(--bg-module);
+        .profile-card {
+            background: var(--bg-module);
             border: var(--border-thin);
             border-radius: 16px;
-            padding: 2rem;
+            padding: 1.5rem;
+            height: 100%;
+            transition: transform 0.2s, border-color 0.2s;
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border-left: 4px solid var(--accent-primary);
         }
-        table { width: 100%; border-collapse: collapse; text-align: left; }
-        th { font-size: 0.85rem; text-transform: uppercase; color: var(--text-muted); padding: 1rem; border-bottom: var(--border-thin); }
-        td { padding: 1.25rem 1rem; border-bottom: var(--border-thin); font-size: 0.95rem; vertical-align: middle; }
-        
-        .tag-type {
-            background: rgba(245, 158, 11, 0.15);
-            color: var(--gold-accent);
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-        }
-        .tag-status {
-            background: rgba(16, 185, 129, 0.15);
-            color: var(--green-accent);
-            padding: 0.25rem 0.75rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-        }
-        .btn-action {
-            background-color: var(--accent-primary);
-            color: white;
-            text-decoration: none;
-            padding: 0.5rem 0.85rem;
-            border-radius: 6px;
-            font-weight: 800;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            box-shadow: 0 2px 10px var(--accent-glow);
-            margin-right: 0.4rem;
-            display: inline-block;
-            border: none;
-            cursor: pointer;
-        }
-        .btn-action:hover { opacity: 0.9; color: white; }
-        .btn-edit { background-color: #2563eb; }
-        .btn-delete { background-color: #4b5563; box-shadow: none; }
+        .profile-card:hover { transform: translateY(-5px); border-color: var(--accent-primary); }
+
+        .nav-links { text-align: center; margin-bottom: 2rem; }
+        .nav-links a { color: var(--gold-accent); text-decoration: none; margin: 0 1rem; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+
+        .footer-admin { text-align: center; margin-top: 3rem; }
+        .footer-admin a { color: var(--text-muted); font-size: 0.8rem; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-admin a:hover { color: var(--accent-primary); }
     </style>
 </head>
 <body>
-    
     <div class="container">
-        <div class="hero text-center mb-5">
-            <span class="badge-free" style="background:rgba(229,57,53,0.15);color:var(--accent-primary);border:1px solid rgba(229,57,53,0.3);padding:0.4rem 1.2rem;border-radius:50px;font-weight:800;font-size:0.8rem;text-transform:uppercase;">🔐 Secure Master Admin Portal</span>
-            <h1 class="text-uppercase fw-black display-5 mb-2">Card <span>Registry Dashboard</span></h1>
-            <p class="text-muted">Manage, search, filter, edit, and delete all registered athlete and coach authority cards.</p>
-            <div class="mt-3">
-                <a href="index.html" class="btn btn-outline-light btn-sm fw-bold text-uppercase me-2">← Home</a>
-                <a href="generator.html" class="btn btn-danger btn-sm fw-bold text-uppercase" style="background:var(--accent-primary); border:none;">+ Create New Card</a>
-            </div>
+        <div class="nav-links">
+            <a href="index.html">← Home</a>
+            <a href="samples.html">Elite Sample Showcase</a>
+            <a href="directory.html">Coach Directory</a>
+            <a href="player-directory.html">Player Directory</a>
+            <a href="generator.html">Free Builder</a>
+            <a href="generator-pro.html">Pro AI Builder</a>
+        </div>
+
+        <div class="hero">
+            <span class="badge-free">🔐 Secure Master Admin Portal</span>
+            <h1>Registry <span>Dashboard</span></h1>
+            <p class="subtitle">Search, filter, edit, and manage all registered athlete and coach authority cards in real-time.</p>
         </div>
 
         <!-- Search & State Filter Controls -->
         <div class="row mb-4">
             <div class="col-md-6 mb-2">
-                <input type="text" id="dashboard-search" placeholder="🔍 Search by athlete, coach, team, or sport..." class="form-control bg-dark text-white border-secondary" oninput="filterDashboardCards()" style="padding: 0.75rem;">
+                <input type="text" id="dashboard-search" placeholder="🔍 Search by athlete, coach, team, or sport..." class="form-control bg-dark text-white border-secondary" oninput="filterDashboardCards()" style="padding: 0.75rem; background: var(--bg-input) !important; color: white !important;">
             </div>
             <div class="col-md-3 mb-2">
-                <select id="filter-state" class="form-select bg-dark text-white border-secondary" onchange="filterDashboardCards()" style="padding: 0.75rem;">
+                <select id="filter-state" class="form-select bg-dark text-white border-secondary" onchange="filterDashboardCards()" style="padding: 0.75rem; background: var(--bg-input) !important; color: white !important;">
                     <option value="">All States (NV, CA, AZ, UT)</option>
                     <option value="nv">Nevada (NV)</option>
                     <option value="ca">California (CA)</option>
@@ -127,7 +91,7 @@
                 </select>
             </div>
             <div class="col-md-3 mb-2">
-                <select id="filter-type" class="form-select bg-dark text-white border-secondary" onchange="filterDashboardCards()" style="padding: 0.75rem;">
+                <select id="filter-type" class="form-select bg-dark text-white border-secondary" onchange="filterDashboardCards()" style="padding: 0.75rem; background: var(--bg-input) !important; color: white !important;">
                     <option value="">All Types (Player & Coach)</option>
                     <option value="player">Player Cards</option>
                     <option value="coach">Coach Cards</option>
@@ -212,12 +176,12 @@
                             <div class="profile-card">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <div>
-                                        <h4 class="text-white mb-1">${c.name}</h4>
+                                        <h4 class="text-white mb-1 fw-bold">${c.name}</h4>
                                         <p class="text-muted small mb-0">${c.pos} • ${c.team}</p>
                                     </div>
-                                    <span class="badge bg-danger">${c.type || 'Player'}</span>
+                                    <span class="badge bg-danger" style="background:var(--accent-primary) !important;">${c.type || 'Player'}</span>
                                 </div>
-                                <div class="d-flex gap-2 mt-3">
+                                <div class="d-flex gap-2 mt-4">
                                     <a href="card-template.html?id=${key}" class="btn btn-sm btn-outline-light flex-grow-1 fw-bold text-uppercase">View</a>
                                     <button onclick="editCard('${key}')" class="btn btn-sm btn-warning fw-bold text-uppercase" style="background:var(--gold-accent); border:none;">Edit</button>
                                     <button onclick="deleteCard('${key}')" class="btn btn-sm btn-danger fw-bold text-uppercase" style="background:var(--accent-primary); border:none;">Delete</button>
