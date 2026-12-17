@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoachingBio Pro Card | Digital Authority & Recruiting Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --bg-input: #1a1d26;
+            --accent-primary: #e53935;
+            --accent-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --green-accent: #10b981;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; padding: 2rem 1rem; display: flex; align-items: center; justify-content: center; }
+        .container { max-width: 650px; width: 100%; margin: 0 auto; }
+        
+        #card-container {
+            background: linear-gradient(135deg, #12141c 0%, #1a1d26 100%);
+            border: 2px solid var(--accent-primary);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.85);
+            overflow: hidden;
+        }
+        #card-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-primary), var(--gold-accent), var(--green-accent));
+        }
+
+        .card-header-flex { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--bg-input);
+            border: 3px solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+        .player-title h2 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.2rem; color: #ffffff; letter-spacing: 0.5px; }
+        .player-title p { font-size: 0.9rem; color: var(--gold-accent); font-weight: 700; text-transform: uppercase; margin-bottom: 0.2rem; }
+        .verified-badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green-accent);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 0.2rem 0.7rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-box {
+            background: rgba(0,0,0,0.5);
+            border: var(--border-thin);
+            border-radius: 12px;
+            padding: 0.9rem;
+            text-align: center;
+            box-shadow: inset 0 2px 5px rgba(255,255,255,0.03);
+        }
+        .stat-box span { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 0.2rem; }
+        .stat-box strong { font-size: 1.15rem; color: #ffffff; font-weight: 900; }
+
+        .academic-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.03);
+            border: var(--border-thin);
+            border-radius: 10px;
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .academic-item span { display: block; font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+        .academic-item strong { font-size: 0.95rem; color: var(--text-light); font-weight: 800; }
+
+        .bio-section { margin-bottom: 1.5rem; }
+        .bio-section h5 { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--accent-primary); margin-bottom: 0.4rem; letter-spacing: 0.5px; }
+        .bio-section p { font-size: 0.9rem; color: var(--text-light); line-height: 1.6; }
+
+        .card-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+        .btn-action {
+            flex: 1;
+            min-width: 120px;
+            background: rgba(255,255,255,0.08);
+            border: var(--border-thin);
+            color: white;
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-action:hover { background: rgba(255,255,255,0.18); color: white; transform: translateY(-2px); }
+
+        .back-link { text-align: center; margin-top: 1.5rem; }
+        .back-link a { color: var(--text-muted); font-size: 0.85rem; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; }
+        .back-link a:hover { color: var(--accent-primary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="card-container">
+            <div class="card-header-flex">
+                <div class="avatar-box">
+                    <div id="card-avatar" style="font-size: 2.8rem; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">⚾</div>
+                </div>
+                <div class="player-title">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="verified-badge" id="card-type-badge">✓ Verified Pro Grade</span>
+                        <span id="card-views" style="font-size: 0.75rem; color: var(--gold-accent); font-weight: 700; background: rgba(245,158,11,0.1); padding: 0.2rem 0.6rem; border-radius: 12px;">👁️ Views: 1,428</span>
+                    </div>
+                    <h2 id="card-name" class="mt-1">Loading...</h2>
+                    <p id="card-pos">-</p>
+                    <span id="card-team" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">-</span>
+                </div>
+            </div>
+
+            <!-- Metrics Grid -->
+            <div class="stat-grid" id="card-stat-grid">
+                <div class="stat-box">
+                    <span id="card-s1-label">Stat 1</span>
+                    <strong id="card-s1-val">-</strong>
+                </div>
+                <div class="stat-box">
+                    <span id="card-s2-label">Stat 2</span>
+                    <strong id="card-s2-val">-</strong>
+                </div>
+                <div class="stat-box">
+                    <span id="card-s3-label">Stat 3</span>
+                    <strong id="card-s3-val">-</strong>
+                </div>
+            </div>
+
+            <!-- Academic / Credential Strip -->
+            <div class="academic-strip" id="card-academic-strip">
+                <div class="academic-item">
+                    <span>GPA</span>
+                    <strong id="card-gpa">-</strong>
+                </div>
+                <div class="academic-item">
+                    <span>Test Score</span>
+                    <strong id="card-sat">-</strong>
+                </div>
+                <div class="academic-item">
+                    <span>NCAA ID</span>
+                    <strong id="card-ncaa">-</strong>
+                </div>
+            </div>
+
+            <div class="bio-section">
+                <h5>Scouting Summary</h5>
+                <p id="card-bio">-</p>
+            </div>
+
+            <!-- Walk-Up Anthem Audio Player -->
+            <div id="card-audio-container" class="bio-section" style="display:none;">
+                <h5>🎵 Walk-Up Anthem / Hype Audio</h5>
+                <audio id="card-audio" controls style="width: 100%; height: 40px; border-radius: 8px; background: rgba(0,0,0,0.5);"></audio>
+            </div>
+
+            <!-- My "Top 8" Teammates & Mentors -->
+            <div class="bio-section" id="card-top8-section">
+                <h5>⭐ My "Top 8" Teammates & Mentors</h5>
+                <div id="card-top8-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; text-align: center;">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Short Recruiting Link (Tiny URL style) -->
+            <div class="bio-section" style="background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); border-radius: 10px; padding: 1rem; margin-top: 1rem;">
+                <h5 style="color: var(--gold-accent); margin-bottom: 0.3rem;">🔗 Short Recruiting Link (Tiny URL)</h5>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">Share this clean short link in your Instagram bio, text messages, or recruiting emails:</p>
+                <div class="input-group">
+                    <input type="text" id="short-link-input" readonly class="form-control bg-dark text-white border-secondary" style="font-size: 0.85rem; font-weight: 700;">
+                    <button class="btn btn-warning fw-bold text-uppercase" type="button" onclick="copyShortLink()" style="background: var(--gold-accent); border: none; font-size: 0.8rem;">Copy Short Link</button>
+                </div>
+            </div>
+
+            <!-- Free Card & Pro Upsell Banner (Monetization Engine) -->
+            <div class="bio-section" style="background: linear-gradient(135deg, rgba(229,57,53,0.15), rgba(245,158,11,0.15)); border: 1px solid var(--accent-primary); border-radius: 12px; padding: 1.2rem; margin-top: 1.5rem; text-align: center;">
+                <h5 style="color: #ffffff; font-weight: 900; text-transform: uppercase; margin-bottom: 0.3rem;">⚡ Want Your Own FREE Digital Authority Card?</h5>
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-bottom: 0.8rem;">Build yours in 60 seconds. 100% Free. Unlock Pro Scout Directory placement & AI Concierge for just $29/yr (Early Bird Special: $15/yr).</p>
+                <a href="generator.html" class="btn btn-danger fw-bold text-uppercase px-4 py-2" style="background: var(--accent-primary); border: none; font-size: 0.85rem;">Create Free Card Now →</a>
+            </div>
+
+            <div class="card-actions">
+                <a id="card-video-btn" href="#" target="_blank" class="btn-action">▶ Watch Film</a>
+                <button onclick="copyCardLink()" class="btn-action" style="background: var(--gold-accent); color: #000; border: none; cursor: pointer;">🔗 Copy Share Link</button>
+                <a id="card-edit-btn" href="generator.html" class="btn-action" style="background: #2563eb;">✏️ Edit Card</a>
+                <a href="dashboard.html" class="btn-action" style="background: #10b981;">📊 Dashboard</a>
+            </div>
+        </div>
+        <div class="back-link">
+            <a href="generator.html">← Back to Studio & Generator</a>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const cardId = urlParams.get('id');
+
+            const savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+            let cardData = null;
+
+            if (cardId && savedCards[cardId]) {
+                cardData = savedCards[cardId];
+            } else if (cardId) {
+                // Try looking up by partial match or id
+                cardData = savedCards[cardId] || null;
+            } else {
+                cardData = null;
+            }
+
+            if (cardData) {
+                // Apply Stadium Background
+                const stadium = cardData.stadium || 'none';
+                const container = document.getElementById('card-container');
+                if (stadium === 'dodger') {
+                    container.style.background = "linear-gradient(rgba(10,11,14,0.85), rgba(0,90,156,0.75)), url('https://images.unsplash.com/photo-1592656094267-764a45160876?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat";
+                    container.style.borderColor = "#005a9c";
+                } else if (stadium === 'fenway') {
+                    container.style.background = "linear-gradient(rgba(10,11,14,0.85), rgba(16,185,129,0.7)), url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat";
+                    container.style.borderColor = "#10b981";
+                } else if (stadium === 'yankee') {
+                    container.style.background = "linear-gradient(rgba(10,11,14,0.85), rgba(12,35,64,0.8)), url('https://images.unsplash.com/photo-1517649763962-0c6232660d02?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat";
+                    container.style.borderColor = "#0c2340";
+                } else if (stadium === 'sunset') {
+                    container.style.background = "linear-gradient(rgba(10,11,14,0.85), rgba(245,158,11,0.65)), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=1600&auto=format&fit=crop&q=80') center/cover no-repeat";
+                    container.style.borderColor = "#f59e0b";
+                } else {
+                    container.style.background = "linear-gradient(135deg, #12141c 0%, #1a1d26 100%)";
+                    container.style.borderColor = "var(--accent-primary)";
+                }
+                // Apply 3D Standoff Effect (Wall-hanging acrylic depth with 4 corner hardware bolts)
+                const standoff = cardData.standoff || 'enabled';
+                const container = document.getElementById('card-container');
+                if (standoff === 'enabled') {
+                    container.style.boxShadow = "0 30px 70px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.15) inset";
+                    container.style.transform = "perspective(1200px) rotateX(2deg)";
+                    container.style.borderRadius = "20px";
+                    container.style.position = "relative";
+                    
+                    // Add 4 corner bolts if not already present
+                    if (!document.getElementById('bolt-tl')) {
+                        const boltsHtml = `
+                            <div id="bolt-tl" style="position:absolute; top:12px; left:12px; width:14px; height:14px; background:linear-gradient(135deg,#ccc,#777); border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,0.5); border:1px solid #fff; z-index:10;"></div>
+                            <div id="bolt-tr" style="position:absolute; top:12px; right:12px; width:14px; height:14px; background:linear-gradient(135deg,#ccc,#777); border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,0.5); border:1px solid #fff; z-index:10;"></div>
+                            <div id="bolt-bl" style="position:absolute; bottom:12px; left:12px; width:14px; height:14px; background:linear-gradient(135deg,#ccc,#777); border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,0.5); border:1px solid #fff; z-index:10;"></div>
+                            <div id="bolt-br" style="position:absolute; bottom:12px; right:12px; width:14px; height:14px; background:linear-gradient(135deg,#ccc,#777); border-radius:50%; box-shadow:0 2px 4px rgba(0,0,0,0.5); border:1px solid #fff; z-index:10;"></div>
+                        `;
+                        container.insertAdjacentHTML('beforeend', boltsHtml);
+                    }
+                } else {
+                    container.style.boxShadow = "0 15px 35px rgba(0,0,0,0.5)";
+                    container.style.transform = "none";
+                }
+                document.getElementById('card-name').innerText = cardData.name || '';
+                document.getElementById('card-pos').innerText = cardData.pos || '';
+                document.getElementById('card-team').innerText = cardData.team || '';
+                document.getElementById('card-type-badge').innerText = `✓ ${cardData.type || 'Player'} Profile`;
+
+                document.getElementById('card-s1-label').innerText = cardData.s1Label || 'Stat 1';
+                document.getElementById('card-s1-val').innerText = cardData.s1Val || '-';
+                document.getElementById('card-s2-label').innerText = cardData.s2Label || 'Stat 2';
+                document.getElementById('card-s2-val').innerText = cardData.s2Val || '-';
+                document.getElementById('card-s3-label').innerText = cardData.s3Label || 'Stat 3';
+                document.getElementById('card-s3-val').innerText = cardData.s3Val || '-';
+
+                if (cardData.type === 'Coach') {
+                    document.getElementById('card-academic-strip').style.display = 'none';
+                } else {
+                    document.getElementById('card-gpa').innerText = cardData.gpa || '-';
+                    document.getElementById('card-sat').innerText = cardData.sat || '-';
+                    document.getElementById('card-ncaa').innerText = cardData.ncaa || '-';
+                }
+
+                document.getElementById('card-bio').innerText = cardData.bio || '';
+                
+                const avatarBox = document.querySelector('.avatar-box');
+                const photoVal = cardData.photo || '';
+                if (photoVal && (photoVal.startsWith('http') || photoVal.startsWith('data:'))) {
+                    avatarBox.innerHTML = `<img id="card-avatar" src="${photoVal}" alt="Avatar">`;
+                } else {
+                    // Sport icon fallback
+                    let sportIcon = '⚾';
+                    const sportLower = (cardData.sport || cardData.pos || '').toLowerCase();
+                    if (sportLower.includes('basketball')) sportIcon = '🏀';
+                    else if (sportLower.includes('football')) sportIcon = '🏈';
+                    else if (sportLower.includes('soccer')) sportIcon = '⚽';
+                    else if (sportLower.includes('tennis')) sportIcon = '🎾';
+                    else if (sportLower.includes('golf')) sportIcon = '⛳';
+                    else if (sportLower.includes('hockey')) sportIcon = '🏒';
+                    else if (sportLower.includes('volleyball')) sportIcon = '🏐';
+                    else if (sportLower.includes('coach') || sportLower.includes('manager')) sportIcon = '📋';
+                    avatarBox.innerHTML = `<div style="font-size: 2.8rem; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">${sportIcon}</div>`;
+                }
+
+                document.getElementById('card-video-btn').href = cardData.video || '#';
+                document.getElementById('card-edit-btn').href = 'generator.html?edit=' + cardData.id;
+
+                // Populate Short Link
+                const shortUrl = window.location.origin + '/c/' + cardData.id;
+                document.getElementById('short-link-input').value = shortUrl;
+            } else {
+                document.getElementById('card-container').innerHTML = `
+                    <div class="text-center py-5">
+                        <h2 class="text-white fw-900 mb-3">Card Not Found</h2>
+                        <p class="text-muted mb-4">No saved card found in local storage.</p>
+                        <a href="generator.html" class="btn btn-danger fw-bold text-uppercase px-4 py-2">Create New Card</a>
+                    </div>
+                `;
+            }
+        });
+    function copyShortLink() {
+            const input = document.getElementById('short-link-input');
+            input.select();
+            input.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(input.value).then(() => {
+                alert('🔗 Short recruiting link copied to clipboard!');
+            });
+        }
+</script>
+</body>
+</html>

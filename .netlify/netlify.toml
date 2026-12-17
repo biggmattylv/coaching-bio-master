@@ -1,19 +1,51 @@
-
+functionsDirectory = "/home/sophie-msvegas/coaching-bio-master/netlify/functions"
+functionsDirectoryOrigin = "default"
 plugins = []
 headers = []
 
 [build]
-command = "python scripts/generate_coach_cards.py"
-publish = "."
+publish = "/home/sophie-msvegas/coaching-bio-master"
+publishOrigin = "default"
+functions = "/home/sophie-msvegas/coaching-bio-master/netlify/functions"
 
 [build.environment]
-NODE_VERSION = "18"
-PYTHON_VERSION = "3.9"
+
+[build.processing]
+
+[build.processing.css]
+
+[build.processing.html]
+
+[build.processing.images]
+
+[build.processing.js]
+
+[build.services]
 
 [functions]
-  directory = "netlify/functions"
+
+[functions."*"]
 
 [[redirects]]
-  from = "/"
-  to = "/index.html"
-  status = 200
+from = "/c/*"
+to = "/card-template.html?id=:splat"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]
+
+[[redirects]]
+from = "/card/*"
+to = "/card-template.html?id=:splat"
+status = 200.0
+force = false
+
+[redirects.query]
+
+[redirects.conditions]
+
+[redirects.headers]

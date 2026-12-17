@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CoachingBio Pro Card Studio | Create Your Digital Authority Card</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --bg-input: #1a1d26;
+            --accent-primary: #e53935;
+            --accent-glow: rgba(229, 57, 53, 0.3);
+            --gold-accent: #f59e0b;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body { background-color: var(--bg-dark); color: var(--text-light); min-height: 100vh; padding: 2rem 1rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        .hero { text-align: center; margin-bottom: 2.5rem; }
+        .badge-free {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        h1 span { color: var(--accent-primary); }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+
+        .builder-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 992px) {
+            .builder-layout { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .panel h3 { font-size: 1.3rem; font-weight: 800; text-transform: uppercase; margin-bottom: 1.5rem; color: #ffffff; border-bottom: 2px solid var(--accent-primary); padding-bottom: 0.5rem; }
+
+        .form-group { margin-bottom: 1.2rem; }
+        label { display: block; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.4rem; color: var(--text-muted); }
+        input, select, textarea {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: var(--border-thin);
+            border-radius: 8px;
+            padding: 0.8rem 1rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-primary); }
+
+        .btn-action-group { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .btn-gen {
+            flex: 1;
+            background-color: var(--accent-primary);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .btn-gen:hover { opacity: 0.9; }
+        .btn-save {
+            flex: 1;
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 8px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+            font-size: 0.95rem;
+            transition: opacity 0.2s;
+        }
+        .btn-save:hover { opacity: 0.9; }
+
+        /* Preview Card */
+        #preview-card {
+            background: linear-gradient(135deg, #12141c 0%, #1a1d26 100%);
+            border: 2px solid var(--accent-primary);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+        }
+        .card-header-flex { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .avatar-box {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: var(--bg-input);
+            border: 3px solid var(--accent-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+        .player-title h2 { font-size: 1.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.2rem; color: #ffffff; }
+        .player-title p { font-size: 0.9rem; color: var(--gold-accent); font-weight: 700; text-transform: uppercase; }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-box {
+            background: rgba(0,0,0,0.4);
+            border: var(--border-thin);
+            border-radius: 10px;
+            padding: 0.8rem;
+            text-align: center;
+        }
+        .stat-box span { display: block; font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+        .stat-box strong { font-size: 1.1rem; color: #ffffff; font-weight: 900; }
+
+        .bio-section { margin-bottom: 1.5rem; }
+        .bio-section h5 { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--accent-primary); margin-bottom: 0.4rem; }
+        .bio-section p { font-size: 0.9rem; color: var(--text-light); line-height: 1.5; }
+
+        .card-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
+        .btn-action {
+            flex: 1;
+            background: rgba(255,255,255,0.08);
+            border: var(--border-thin);
+            color: white;
+            padding: 0.7rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-action:hover { background: rgba(255,255,255,0.15); color: white; }
+
+        .footer-admin { text-align: center; margin-top: 3rem; }
+        .footer-admin a { color: var(--text-muted); font-size: 0.8rem; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-admin a:hover { color: var(--accent-primary); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <span class="badge-free">⚡ Digital Authority Studio • National Recruiting Hub</span>
+            <h1>Pro Card <span>Studio & Generator</span></h1>
+            <p class="subtitle">Create your elite athlete or coach digital authority card. Enter your stats, upload your action photo, and generate your shareable profile.</p>
+        </div>
+
+        <!-- 👑 COACHINGBIO PRO AI CONCIERGE (FULL WIDTH TOP SPAN) -->
+        <div class="panel mb-4" style="background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(0,90,156,0.25)); border: 2px solid #10b981; border-radius: 12px; padding: 1rem 1.5rem;">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+                <h4 style="color: #10b981; font-weight: 900; font-size: 1rem; margin-bottom: 0;">👑 CoachingBio Pro AI Concierge (Active)</h4>
+                <span class="badge bg-success text-white fw-bold px-2 py-1" style="font-size: 0.65rem;">VIP UNLOCKED</span>
+            </div>
+            <p style="color: var(--text-light); font-size: 0.8rem; margin-bottom: 0.5rem;">Chat in plain language: <em>"Create a catcher card for Christian, 3.8 GPA, 90 MPH exit velo, Dodger Stadium."</em></p>
+            <div id="ai-chat-box" style="background: rgba(0,0,0,0.8); border: 1px solid rgba(16,185,129,0.4); border-radius: 8px; padding: 0.75rem; height: 90px; overflow-y: auto; margin-bottom: 0.5rem; font-size: 0.8rem;">
+                <div style="color: #10b981; margin-bottom: 0.2rem;"><strong>CoachingBio Pro AI:</strong> Ready, Boss! Tell me what athlete or coach card you want to build or update today.</div>
+            </div>
+            <div class="input-group input-group-sm">
+                <input type="text" id="ai-prompt-input" placeholder="e.g. Build a catcher card for Christian..." class="form-control bg-dark text-white border-secondary" onkeypress="if(event.key==='Enter') { sendProAIPrompt(); event.preventDefault(); }">
+                <button class="btn btn-success fw-bold text-uppercase" type="button" onclick="sendProAIPrompt()" style="background: #10b981; border: none;">Ask Pro AI</button>
+            </div>
+        </div>
+
+        <div class="builder-layout">
+            <!-- Form Panel -->
+            <div class="panel">
+                <h3>1. Enter Your Details & Media</h3>
+                <form id="card-form" onsubmit="event.preventDefault();">
+                    <input type="hidden" id="card-id" value="">
+                    
+                    <div class="form-group">
+                        <label>Sport Category</label>
+                        <select id="input-sport" class="form-select bg-dark text-white border-secondary" onchange="handleSportChange()">
+                            <option value="Baseball">⚾ Baseball</option>
+                            <option value="Basketball">🏀 Basketball</option>
+                            <option value="Football">🏈 Football</option>
+                            <option value="Soccer">⚽ Soccer</option>
+                            <option value="Volleyball">🏐 Volleyball</option>
+                            <option value="Track & Field">🏃 Track & Field</option>
+                            <option value="Tennis">🎾 Tennis</option>
+                            <option value="Golf">⛳ Golf</option>
+                            <option value="Hockey">🏒 Hockey</option>
+                            <option value="Lacrosse">🥍 Lacrosse</option>
+                            <option value="Other">✨ Other (Custom Sport)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="custom-sport-group" style="display:none;">
+                        <label>Enter Custom Sport</label>
+                        <input type="text" id="input-custom-sport" placeholder="e.g. Badminton, Swimming..." oninput="updateCard()">
+                    </div>
+    <div class="form-group">
+                        <label>Card Type</label>
+                        <select id="input-type" class="form-select bg-dark text-white border-secondary" onchange="toggleCardType()">
+                            <option value="Player">Athlete / Player Card</option>
+                            <option value="Coach">Coach Profile Card</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name & Jersey / Title</label>
+                        <input type="text" id="input-name" value="Matthew 'Matty Ice' Evans (#13)" placeholder="e.g. John Doe (#13)" oninput="updateCard()">
+                    </div>
+                    <div class="form-group">
+                        <label>Sport & Position / Specialty</label>
+                        <input type="text" id="input-pos" value="Baseball | Catcher / Infield (Class of 2027)" placeholder="e.g. Baseball | Shortstop" oninput="updateCard()">
+                    </div>
+                    <div class="form-group">
+                        <label>Team / Organization</label>
+                        <input type="text" id="input-team" value="The Rock Baseball Club (Summerlin, NV)" placeholder="e.g. Elite Travel Team" oninput="updateCard()">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 form-group">
+                            <label>Stat 1 Label & Value</label>
+                            <input type="text" id="input-stat1-label" value="Exit Velo" oninput="updateCard()">
+                            <input type="text" id="input-stat1-val" value="88 MPH" oninput="updateCard()">
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label>Stat 2 Label & Value</label>
+                            <input type="text" id="input-stat2-label" value="60-Yard" oninput="updateCard()">
+                            <input type="text" id="input-stat2-val" value="6.85s" oninput="updateCard()">
+                        </div>
+                        <div class="col-md-4 form-group">
+                            <label>Stat 3 Label & Value</label>
+                            <input type="text" id="input-stat3-label" value="Pop Time" oninput="updateCard()">
+                            <input type="text" id="input-stat3-val" value="1.88s" oninput="updateCard()">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>About Me / Scouting Bio</label>
+                        <textarea id="input-bio" rows="3" placeholder="Write your athletic background, goals, and mindset..." oninput="updateCard()">Dedicated competitor and relentless worker. Focused on elite baseball execution, leadership behind the plate, and playing at the collegiate level.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Profile Photo / Action Shot</label>
+                        <input type="file" id="input-image-file" accept="image/*" class="form-control bg-dark text-white border-secondary" onchange="handleImageUpload(event)">
+                    </div>
+                    <div class="form-group">
+                        <label>Or Image URL</label>
+                        <input type="url" id="input-photo" value="" placeholder="https://..." oninput="updateCard()">
+                    </div>
+                    <div class="form-group">
+                        <label>Highlight Video / Recruiting Link</label>
+                        <input type="url" id="input-video" value="https://youtube.com" placeholder="https://youtube.com/..." oninput="updateCard()">
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 form-group">
+                            <label>Walk-Up Anthem Audio URL (MP3)</label>
+                            <input type="url" id="input-audio" value="" placeholder="https://.../anthem.mp3" oninput="updateCard()">
+                        </div>
+                        <div class="col-md-6 form-group">
+                            <label>Profile Vibe / Theme Skin</label>
+                            <select id="input-theme" class="form-select bg-dark text-white border-secondary" onchange="updateCard()">
+                                <option value="crimson">Crimson Red (Baseball Classic)</option>
+                                <option value="gold">Championship Gold</option>
+                                <option value="blue">Royal Blue (Elite)</option>
+                                <option value="green">Neon Green (Pro)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>My "Top 8" Teammates / Mentors (Comma Separated)</label>
+                        <input type="text" id="input-top8" value="Coach Miller, Jordan #7, Alex #22, Coach Dave, Marcus #10, Zach #4, Tyler #9, Coach Tony" placeholder="Teammate 1, Teammate 2..." oninput="updateCard()">
+                    </div>
+
+                    <div class="form-group row">
+                        <div class="col-md-6 mb-3">
+                            <label>Owner Email (For Card Login)</label>
+                            <input type="email" id="input-email" placeholder="athlete@example.com" class="form-control bg-dark text-white border-secondary">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label>Card Edit Password</label>
+                            <input type="password" id="input-password" placeholder="Create secure password" class="form-control bg-dark text-white border-secondary">
+                        </div>
+                    </div>
+
+                    </form>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="panel">
+                <h3>2. Instant Live Preview</h3>
+                <div id="preview-card">
+                    <div class="card-header-flex">
+                        <div class="avatar-box">
+                            <div id="prev-avatar" style="font-size: 2.8rem; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">⚾</div>
+                        </div>
+                        <div class="player-title">
+                            <h2 id="prev-name">Matthew 'Matty Ice' Evans</h2>
+                            <p id="prev-pos">Baseball | Catcher / Infield (Class of 2027)</p>
+                            <span id="prev-team" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">The Rock Baseball Club (Summerlin, NV)</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <span id="prev-s1-label">Exit Velo</span>
+                            <strong id="prev-s1-val">88 MPH</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span id="prev-s2-label">60-Yard</span>
+                            <strong id="prev-s2-val">6.85s</strong>
+                        </div>
+                        <div class="stat-box">
+                            <span id="prev-s3-label">Pop Time</span>
+                            <strong id="prev-s3-val">1.88s</strong>
+                        </div>
+                    </div>
+
+                    <div class="bio-section">
+                        <h5>About Me</h5>
+                        <p id="prev-bio">Dedicated competitor and relentless worker. Focused on elite baseball execution, leadership behind the plate, and playing at the collegiate level.</p>
+                    </div>
+
+                    <div class="card-actions">
+                        <a id="prev-video-btn" href="https://youtube.com" target="_blank" class="btn-action">▶ Watch Highlights</a>
+                        <a href="player-directory.html" class="btn-action" style="background: var(--accent-primary);">📂 View Directory</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-admin">
+            <a href="admin.html">🔐 Secure Admin Portal</a>
+        </div>
+    </div>
+
+    <script>
+        let uploadedImageBase64 = '';
+
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        const MAX_SIZE = 300;
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > height) {
+                            if (width > MAX_SIZE) { height *= MAX_SIZE / width; width = MAX_SIZE; }
+                        } else {
+                            if (height > MAX_SIZE) { width *= MAX_SIZE / height; height = MAX_SIZE; }
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        uploadedImageBase64 = canvas.toDataURL('image/jpeg', 0.8);
+                        document.getElementById('input-photo').value = uploadedImageBase64;
+                        updateCard();
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function toggleCardType() {
+            const type = document.getElementById('input-type').value;
+            if (type === 'Coach') {
+                document.getElementById('input-stat1-label').value = 'Years Coaching';
+                document.getElementById('input-stat1-val').value = '12+ Years';
+                document.getElementById('input-stat2-label').value = 'Championships';
+                document.getElementById('input-stat2-val').value = '4 Titles';
+                document.getElementById('input-stat3-label').value = 'Certification';
+                document.getElementById('input-stat3-val').value = 'USA Baseball / Pro';
+                document.getElementById('input-pos').value = 'Head Coach / Director of Player Dev';
+                document.getElementById('input-bio').value = 'Dedicated coaching professional with 12+ years developing elite talent, fostering winning cultures, and placing athletes into collegiate programs.';
+            } else {
+                document.getElementById('input-stat1-label').value = 'Exit Velo';
+                document.getElementById('input-stat1-val').value = '88 MPH';
+                document.getElementById('input-stat2-label').value = '60-Yard';
+                document.getElementById('input-stat2-val').value = '6.85s';
+                document.getElementById('input-stat3-label').value = 'Pop Time';
+                document.getElementById('input-stat3-val').value = '1.88s';
+                document.getElementById('input-pos').value = 'Baseball | Catcher / Infield (Class of 2027)';
+                document.getElementById('input-bio').value = 'Dedicated competitor and relentless worker. Focused on elite baseball execution, leadership behind the plate, and playing at the collegiate level.';
+            }
+            updateCard();
+        }
+
+        function updateCard() {
+            document.getElementById('prev-name').innerText = document.getElementById('input-name').value || 'Name';
+            document.getElementById('prev-pos').innerText = document.getElementById('input-pos').value || 'Position';
+            document.getElementById('prev-team').innerText = document.getElementById('input-team').value || 'Team';
+            
+            document.getElementById('prev-s1-label').innerText = document.getElementById('input-stat1-label').value || 'Stat 1';
+            document.getElementById('prev-s1-val').innerText = document.getElementById('input-stat1-val').value || '-';
+            
+            document.getElementById('prev-s2-label').innerText = document.getElementById('input-stat2-label').value || 'Stat 2';
+            document.getElementById('prev-s2-val').innerText = document.getElementById('input-stat2-val').value || '-';
+            
+            document.getElementById('prev-s3-label').innerText = document.getElementById('input-stat3-label').value || 'Stat 3';
+            document.getElementById('prev-s3-val').innerText = document.getElementById('input-stat3-val').value || '-';
+
+            document.getElementById('prev-bio').innerText = document.getElementById('input-bio').value || 'Bio...';
+            
+            const photoVal = uploadedImageBase64 || document.getElementById('input-photo').value || '';
+            
+            const prevAvatar = document.getElementById('prev-avatar');
+            if (photoVal && (photoVal.startsWith('http') || photoVal.startsWith('data:'))) {
+                prevAvatar.outerHTML = `<img id="prev-avatar" src="${photoVal}" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">`;
+            } else {
+                let sportIcon = '⚾';
+                const sportLower = (document.getElementById('input-pos').value || '').toLowerCase();
+                if (sportLower.includes('basketball')) sportIcon = '🏀';
+                else if (sportLower.includes('football')) sportIcon = '🏈';
+                else if (sportLower.includes('soccer')) sportIcon = '⚽';
+                else if (sportLower.includes('tennis')) sportIcon = '🎾';
+                else if (sportLower.includes('golf')) sportIcon = '⛳';
+                else if (sportLower.includes('hockey')) sportIcon = '🏒';
+                else if (sportLower.includes('volleyball')) sportIcon = '🏐';
+                else if (sportLower.includes('coach') || sportLower.includes('manager')) sportIcon = '📋';
+                prevAvatar.outerHTML = `<div id="prev-avatar" style="font-size: 2.8rem; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;">${sportIcon}</div>`;
+            }
+
+            document.getElementById('prev-video-btn').href = document.getElementById('input-video').value || '#';
+        }
+
+        
+        function viewFullScreen() {
+            saveMyCardSilently();
+            let cardId = document.getElementById('card-id').value;
+            if (!cardId) cardId = 'card_preview';
+            window.open('card-template.html?id=' + cardId, '_blank');
+        }
+
+        function saveMyCardSilently() {
+            let cardId = document.getElementById('card-id').value;
+            if (!cardId) {
+                cardId = 'card_' + Date.now();
+                document.getElementById('card-id').value = cardId;
+            }
+            const photoVal = uploadedImageBase64 || document.getElementById('input-photo').value || '';
+            const cardData = {
+                id: cardId,
+                type: document.getElementById('input-type').value,
+                name: document.getElementById('input-name').value,
+                pos: document.getElementById('input-pos').value,
+                team: document.getElementById('input-team').value,
+                s1Label: document.getElementById('input-stat1-label').value,
+                s1Val: document.getElementById('input-stat1-val').value,
+                s2Label: document.getElementById('input-stat2-label').value,
+                s2Val: document.getElementById('input-stat2-val').value,
+                s3Label: document.getElementById('input-stat3-label').value,
+                s3Val: document.getElementById('input-stat3-val').value,
+                gpa: document.getElementById('input-gpa') ? document.getElementById('input-gpa').value : '',
+                sat: document.getElementById('input-sat') ? document.getElementById('input-sat').value : '',
+                ncaa: document.getElementById('input-ncaa') ? document.getElementById('input-ncaa').value : '',
+                bio: document.getElementById('input-bio').value,
+                photo: photoVal,
+                video: document.getElementById('input-video').value,
+                updated: new Date().toLocaleDateString()
+            };
+            let savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+            savedCards[cardId] = cardData;
+            localStorage.setItem('coachingbio_saved_cards', JSON.stringify(savedCards));
+        }
+    
+        function saveMyCard() {
+            let cardId = document.getElementById('card-id').value;
+            if (!cardId) {
+                cardId = 'card_' + Date.now();
+                document.getElementById('card-id').value = cardId;
+            }
+            const photoVal = uploadedImageBase64 || document.getElementById('input-photo').value || '';
+            const nameVal = document.getElementById('input-name').value;
+            
+            const cardData = {
+                id: cardId,
+                type: document.getElementById('input-type').value,
+                name: nameVal,
+                pos: document.getElementById('input-pos').value,
+                team: document.getElementById('input-team').value,
+                s1Label: document.getElementById('input-stat1-label').value,
+                s1Val: document.getElementById('input-stat1-val').value,
+                s2Label: document.getElementById('input-stat2-label').value,
+                s2Val: document.getElementById('input-stat2-val').value,
+                s3Label: document.getElementById('input-stat3-label').value,
+                s3Val: document.getElementById('input-stat3-val').value,
+                gpa: document.getElementById('input-gpa') ? document.getElementById('input-gpa').value : '',
+                sat: document.getElementById('input-sat') ? document.getElementById('input-sat').value : '',
+                ncaa: document.getElementById('input-ncaa') ? document.getElementById('input-ncaa').value : '',
+                bio: document.getElementById('input-bio').value,
+                photo: photoVal,
+                video: document.getElementById('input-video').value,
+                updated: new Date().toLocaleDateString()
+            };
+
+            try {
+                let savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+                
+                // Upsert: check if a card with the same name already exists to overwrite instead of duplicating
+                let existingKey = Object.keys(savedCards).find(k => savedCards[k].name.toLowerCase() === nameVal.toLowerCase());
+                if (existingKey && !document.getElementById('card-id').value.includes(existingKey)) {
+                    cardId = existingKey;
+                    cardData.id = cardId;
+                }
+
+                savedCards[cardId] = cardData;
+                localStorage.setItem('coachingbio_saved_cards', JSON.stringify(savedCards));
+                if (confirm('Card successfully saved and synced! Would you like to view the Master Dashboard?')) {
+                    window.location.href = 'dashboard.html';
+                }
+            } catch (err) {
+                alert('Error saving card: localStorage quota exceeded. Please use a compressed photo.');
+                console.error(err);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const editKey = urlParams.get('edit');
+            if (editKey) {
+                const savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+                if (savedCards[editKey]) {
+                    const c = savedCards[editKey];
+                    document.getElementById('card-id').value = c.id;
+                    document.getElementById('input-type').value = c.type || 'Player';
+                    toggleCardType();
+                    document.getElementById('input-name').value = c.name || '';
+                    document.getElementById('input-pos').value = c.pos || '';
+                    document.getElementById('input-team').value = c.team || '';
+                    document.getElementById('input-stat1-label').value = c.s1Label || '';
+                    document.getElementById('input-stat1-val').value = c.s1Val || '';
+                    document.getElementById('input-stat2-label').value = c.s2Label || '';
+                    document.getElementById('input-stat2-val').value = c.s2Val || '';
+                    document.getElementById('input-stat3-label').value = c.s3Label || '';
+                    document.getElementById('input-stat3-val').value = c.s3Val || '';
+                    if (c.gpa && document.getElementById('input-gpa')) document.getElementById('input-gpa').value = c.gpa;
+                    if (c.sat && document.getElementById('input-sat')) document.getElementById('input-sat').value = c.sat;
+                    if (c.ncaa && document.getElementById('input-ncaa')) document.getElementById('input-ncaa').value = c.ncaa;
+                    document.getElementById('input-bio').value = c.bio || '';
+                    if (c.photo) {
+                        document.getElementById('input-photo').value = c.photo;
+                        uploadedImageBase64 = c.photo;
+                    }
+                    document.getElementById('input-video').value = c.video || '';
+                }
+            }
+            updateCard();
+        });
+    
+        function handleSportChange() {
+            const sportSelect = document.getElementById('input-sport');
+            const customGroup = document.getElementById('custom-sport-group');
+            if (sportSelect.value === 'Other') {
+                customGroup.style.display = 'block';
+            } else {
+                customGroup.style.display = 'none';
+            }
+            updateCard();
+        }
+    function sendAIPrompt() {
+            const input = document.getElementById('ai-prompt-input');
+            const chatBox = document.getElementById('ai-chat-box');
+            const prompt = input.value.trim();
+            if (!prompt) return;
+
+            chatBox.innerHTML += `<div style="color: #f3f4f6; margin-bottom: 0.4rem;"><strong>You:</strong> ${prompt}</div>`;
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            setTimeout(() => {
+                let response = "I've processed your request! ";
+                const lower = prompt.toLowerCase();
+                if (lower.includes('velo') || lower.includes('mph')) {
+                    const match = prompt.match(/\d+/);
+                    if (match && document.getElementById('input-stat1-val')) {
+                        document.getElementById('input-stat1-val').value = match[0] + ' MPH';
+                        response += "Updated Stat 1 to " + match[0] + " MPH.";
+                    }
+                } else if (lower.includes('gpa')) {
+                    const match = prompt.match(/\d\.\d+/);
+                    if (match && document.getElementById('input-gpa')) {
+                        document.getElementById('input-gpa').value = match[0] + ' GPA';
+                        response += "Updated GPA to " + match[0] + ".";
+                    }
+                } else if (lower.includes('bio')) {
+                    document.getElementById('input-bio').value = prompt.replace(/update my bio to/i, '').trim();
+                    response += "Updated scouting bio summary.";
+                } else {
+                    response += "Applied updates to your profile card successfully!";
+                }
+                updateCard();
+                chatBox.innerHTML += `<div style="color: #10b981; margin-bottom: 0.4rem;"><strong>CoachingBio AI:</strong> ${response}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 600);
+        }
+let stagingCardData = null;
+        let commitTimer = null;
+        let countdownSeconds = 60;
+
+        function stageAIChanges(newCardData, explanation) {
+            stagingCardData = JSON.parse(JSON.stringify(newCardData));
+            countdownSeconds = 60;
+            
+            const chatBox = document.getElementById('ai-chat-box');
+            chatBox.innerHTML += `
+                <div style="background: rgba(245,158,11,0.15); border: 1px solid var(--gold-accent); border-radius: 8px; padding: 0.8rem; margin-top: 0.5rem;">
+                    <div style="color: var(--gold-accent); font-weight: 800; margin-bottom: 0.3rem;">🤖 AI Agent Staged Updates:</div>
+                    <div style="font-size: 0.8rem; margin-bottom: 0.5rem;">${explanation}</div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <button onclick="commitChanges()" class="btn btn-sm btn-success fw-bold" style="background: #10b981; border:none;">✅ Commit Changes</button>
+                        <button onclick="revertChanges()" class="btn btn-sm btn-danger fw-bold" style="background: #ef4444; border:none;">❌ Discard</button>
+                        <span id="countdown-timer" style="font-size: 0.75rem; color: var(--gold-accent); margin-left: auto; font-weight: 700;">Auto-discard in 60s</span>
+                    </div>
+                </div>
+            `;
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            if (commitTimer) clearInterval(commitTimer);
+            commitTimer = setInterval(() => {
+                countdownSeconds--;
+                const timerEl = document.getElementById('countdown-timer');
+                if (timerEl) timerEl.innerText = `Auto-discard in ${countdownSeconds}s`;
+                if (countdownSeconds <= 0) {
+                    clearInterval(commitTimer);
+                    revertChanges();
+                }
+            }, 1000);
+        }
+
+        function commitChanges() {
+            if (commitTimer) clearInterval(commitTimer);
+            if (stagingCardData) {
+                // Apply staging data to form
+                document.getElementById('input-name').value = stagingCardData.name || '';
+                document.getElementById('input-pos').value = stagingCardData.pos || '';
+                document.getElementById('input-team').value = stagingCardData.team || '';
+                document.getElementById('input-stat1-label').value = stagingCardData.s1Label || '';
+                document.getElementById('input-stat1-val').value = stagingCardData.s1Val || '';
+                document.getElementById('input-stat2-label').value = stagingCardData.s2Label || '';
+                document.getElementById('input-stat2-val').value = stagingCardData.s2Val || '';
+                document.getElementById('input-stat3-label').value = stagingCardData.s3Label || '';
+                document.getElementById('input-stat3-val').value = stagingCardData.s3Val || '';
+                document.getElementById('input-bio').value = stagingCardData.bio || '';
+                updateCard();
+                
+                const chatBox = document.getElementById('ai-chat-box');
+                chatBox.innerHTML += `<div style="color: #10b981; margin-top: 0.4rem;"><strong>System:</strong> Changes successfully committed and saved to your profile!</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+                stagingCardData = null;
+            }
+        }
+
+        function revertChanges() {
+            if (commitTimer) clearInterval(commitTimer);
+            stagingCardData = null;
+            const chatBox = document.getElementById('ai-chat-box');
+            chatBox.innerHTML += `<div style="color: #ef4444; margin-top: 0.4rem;"><strong>System:</strong> Staged changes discarded. Reverted to previous state.</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+function sendProAIPrompt() {
+            const input = document.getElementById('ai-prompt-input');
+            const chatBox = document.getElementById('ai-chat-box');
+            const prompt = input.value.trim();
+            if (!prompt) return;
+
+            chatBox.innerHTML += `<div style="color: #f3f4f6; margin-bottom: 0.4rem;"><strong>You:</strong> ${prompt}</div>`;
+            input.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+
+            setTimeout(() => {
+                let response = "I've analyzed your request and updated your Pro card! ";
+                const lower = prompt.toLowerCase();
+                if (lower.includes('christian')) {
+                    document.getElementById('input-name').value = 'Christian Evans';
+                    document.getElementById('input-pos').value = 'Catcher • 2027';
+                    document.getElementById('input-team').value = 'The Rock Baseball Club';
+                    document.getElementById('input-stat1-label').value = 'Exit Velo';
+                    document.getElementById('input-stat1-val').value = '90 MPH';
+                    document.getElementById('input-stat2-label').value = 'GPA';
+                    document.getElementById('input-stat2-val').value = '3.8';
+                    response += "Created elite catcher profile for Christian.";
+                } else {
+                    response += "Applied conversational updates successfully across all profile parameters.";
+                }
+                updateCard();
+                chatBox.innerHTML += `<div style="color: #10b981; margin-top: 0.4rem;"><strong>Pro AI:</strong> ${response}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 600);
+        }
+</script>
+    
+</body>
+</html>

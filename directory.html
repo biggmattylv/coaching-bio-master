@@ -3,25 +3,295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CoachingBio.com - Find Your Coach</title>
+    <title>CoachingBio Master Directory | Elite MLB Coaches</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="/coachingbio.css">
+    <style>
+        :root {
+            --bg-dark: #0a0b0e;
+            --bg-module: #12141c;
+            --accent-primary: #e53935;
+            --gold-accent: #f59e0b;
+            --dodger-blue: #005a9c;
+            --orange-team: #f97316;
+            --padres-gold: #ffb81c;
+            --yankees-blue: #0c2340;
+            --text-light: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-thin: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Montserrat', sans-serif; }
+        body {
+            background: linear-gradient(rgba(10,11,14,0.92), rgba(18,20,28,0.95)), url('https://images.unsplash.com/photo-1592656094267-764a45160876?w=1600&auto=format&fit=crop&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 3rem 1rem;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .hero { text-align: center; margin-bottom: 3rem; }
+        .badge-pro {
+            display: inline-block;
+            background: rgba(229, 57, 53, 0.15);
+            color: var(--accent-primary);
+            border: 1px solid rgba(229, 57, 53, 0.3);
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+        }
+        h1 { font-size: 2.8rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.5rem; }
+        h1 span { color: var(--accent-primary); }
+        .subtitle { color: var(--text-muted); font-size: 1.1rem; max-width: 700px; margin: 0 auto; }
+
+        .nav-tabs-custom { display: flex; justify-content: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
+        .tab-btn {
+            background: var(--bg-module);
+            border: var(--border-thin);
+            color: var(--text-light);
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .tab-btn.active { background: var(--accent-primary); border-color: var(--accent-primary); color: white; }
+        .tab-btn:hover { background: rgba(255,255,255,0.1); color: white; }
+
+        .profile-card {
+            background-color: var(--bg-module);
+            border: var(--border-thin);
+            border-radius: 16px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .profile-card:hover { transform: translateY(-4px); box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
+        
+        .border-dodger { border-left: 5px solid var(--dodger-blue); }
+        .border-orange { border-left: 5px solid var(--orange-team); }
+        .border-yankees { border-left: 5px solid var(--yankees-blue); }
+        .border-gold { border-left: 5px solid var(--padres-gold); }
+
+        .card-header-flex { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+        .avatar { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border-thin); }
+        .profile-info h3 { font-size: 1.15rem; font-weight: 900; text-transform: uppercase; margin-bottom: 0.2rem; }
+        .profile-info p { font-size: 0.8rem; color: var(--gold-accent); font-weight: 700; text-transform: uppercase; margin-bottom: 0; }
+        
+        .tag-team { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; display: block; margin-bottom: 1rem; }
+        
+        .btn-view {
+            display: block;
+            width: 100%;
+            background: rgba(255,255,255,0.08);
+            border: var(--border-thin);
+            color: white;
+            padding: 0.7rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-view:hover { background: rgba(255,255,255,0.18); color: white; }
+    </style>
 </head>
 <body>
-    <div class="container mt-5">
-        <h1 class="text-center mb-4">Find Your Coach</h1>
-        <div class="row" id="coach-cards-container">
-            <div class="col-md-4 mb-4"><a href="/matthew-evans-card.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Matthew Evans</h5></div></div></a></div>
-<div class="col-md-4 mb-4"><a href="/coach-mike-johnson.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Coach Mike Johnson</h5></div></div></a></div>
-<div class="col-md-4 mb-4"><a href="/charles-card-bomb-squad.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Charles Card</h5></div></div></a></div>
-<div class="col-md-4 mb-4"><a href="/jackie-robinson.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Jackie Robinson</h5></div></div></a></div>
-<div class="col-md-4 mb-4"><a href="/sandy-koufax.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Sandy Koufax</h5></div></div></a></div>
-<div class="col-md-4 mb-4"><a href="/fernando-valenzuela.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Fernando Valenzuela</h5></div></div></a></div>
-<div class="col-md-4 mb-4"><a href="/miguel-gomez.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Miguel Gomez</h5></div></div></a></div>
-<div class="col-md-4 mb-4"><a href="/josh-gomez.html" class="card-link"><div class="card"><div class="card-body"><h5 class="card-title">Josh Gomez</h5></div></div></a></div>
+    <div class="container">
+        <div class="hero">
+            <span class="badge-pro">⚡ MLB Coach Showcase Directory</span>
+            <h1>Elite MLB <span>Coach Samples</span></h1>
+            <p class="subtitle">Explore professional digital authority profiles showcasing current MLB managers and coaches.</p>
+        </div>
 
+        <div class="nav-tabs-custom">
+            <a href="directory.html" class="tab-btn active">🏛️ MLB Coaches (Sample)</a>
+            <a href="player-directory.html" class="tab-btn">⚾ MLB Players (Sample)</a>
+            <a href="generator.html" class="tab-btn" style="background: #10b981; border: none;">⚡ Build Your Card</a>
+            <a href="dashboard.html" class="tab-btn" style="background: #2563eb; border: none;">📊 Dashboard</a>
+        </div>
+
+        <div class="row" id="directory-grid">
+            <!-- Dave Roberts (Sample) -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="profile-card border-dodger">
+                    <div class="card-header-flex">
+                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">📋</div>
+                        <div class="profile-info">
+                            <h3>Dave Roberts (Sample)</h3>
+                            <p>Manager • World Series Champ</p>
+                        </div>
+                    </div>
+                    <span class="tag-team">Los Angeles Dodgers • Dodgers Blue</span>
+                    <a href="card-template.html?id=coach_roberts" class="btn-view" style="background: var(--dodger-blue);">View Pro Profile →</a>
+                </div>
+            </div>
+
+            <!-- Bruce Bochy (Sample) -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="profile-card border-orange">
+                    <div class="card-header-flex">
+                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">📋</div>
+                        <div class="profile-info">
+                            <h3>Bruce Bochy (Sample)</h3>
+                            <p>Manager • 4x World Series Title</p>
+                        </div>
+                    </div>
+                    <span class="tag-team">Texas Rangers • Rangers Blue & Red</span>
+                    <a href="card-template.html?id=coach_bochy" class="btn-view" style="background: var(--orange-team); color: #000;">View Pro Profile →</a>
+                </div>
+            </div>
+
+            <!-- Aaron Boone (Sample) -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="profile-card border-yankees">
+                    <div class="card-header-flex">
+                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">📋</div>
+                        <div class="profile-info">
+                            <h3>Aaron Boone (Sample)</h3>
+                            <p>Manager • AL Pennant Winner</p>
+                        </div>
+                    </div>
+                    <span class="tag-team">New York Yankees • Yankees Navy</span>
+                    <a href="card-template.html?id=coach_boone" class="btn-view" style="background: var(--yankees-blue);">View Pro Profile →</a>
+                </div>
+            </div>
+
+            <!-- Bob Melvin (Sample) -->
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="profile-card border-gold">
+                    <div class="card-header-flex">
+                        <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary">📋</div>
+                        <div class="profile-info">
+                            <h3>Bob Melvin (Sample)</h3>
+                            <p>Manager • 3x Manager of Year</p>
+                        </div>
+                    </div>
+                    <span class="tag-team">San Francisco Giants • Gold & Black</span>
+                    <a href="card-template.html?id=coach_melvin" class="btn-view" style="background: var(--padres-gold); color: #000;">View Pro Profile →</a>
+                </div>
+            </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sampleCoaches = {
+            "coach_roberts": {
+                id: "coach_roberts",
+                type: "Coach",
+                name: "Dave Roberts (Sample)",
+                pos: "Manager • World Series Champion",
+                team: "Los Angeles Dodgers",
+                s1Label: "Manager Tenure",
+                s1Val: "9+ Seasons",
+                s2Label: "World Series",
+                s2Val: "2 Titles",
+                s3Label: "Postseason Appearances",
+                s3Val: "100%",
+                bio: "Elite MLB manager known for elite clubhouse chemistry, tactical bullpen management, and sustaining perennial championship contention in Los Angeles.",
+                photo: "",
+                video: "https://youtube.com",
+                top8: "Shohei Ohtani, Mookie Betts, Freddie Freeman, Clayton Kershaw, Andy Pages, Will Smith, Yoshinobu Yamamoto, Tyler Glasnow",
+                updated: "12/15/2026"
+            },
+            "coach_bochy": {
+                id: "coach_bochy",
+                type: "Coach",
+                name: "Bruce Bochy (Sample)",
+                pos: "Manager • 4x World Series Champion",
+                team: "Texas Rangers",
+                s1Label: "Career Wins",
+                s1Val: "2,000+",
+                s2Label: "World Series Titles",
+                s2Val: "4 Championships",
+                s3Label: "Hall of Fame Status",
+                s3Val: "Legendary",
+                bio: "Legendary MLB skipper with four World Series titles. Master tactician recognized for calm leadership and postseason brilliance.",
+                photo: "",
+                video: "https://youtube.com",
+                top8: "Corey Seager, Marcus Semien, Adolis Garcia, Nathan Eovaldi, Max Scherzer, Jonah Heim, Josh Jung, Jacob deGrom",
+                updated: "12/15/2026"
+            },
+            "coach_boone": {
+                id: "coach_boone",
+                type: "Coach",
+                name: "Aaron Boone (Sample)",
+                pos: "Manager • AL Pennant Skipper",
+                team: "New York Yankees",
+                s1Label: "Manager Tenure",
+                s1Val: "7+ Seasons",
+                s2Label: "AL East Titles",
+                s2Val: "Multiple",
+                s3Label: "Career Win %",
+                s3Val: ".585+",
+                bio: "Manager of the historic New York Yankees franchise. Passionate leader focused on player execution and championship pedigree in the Bronx.",
+                photo: "",
+                video: "https://youtube.com",
+                top8: "Aaron Judge, Juan Soto, Giancarlo Stanton, Gerrit Cole, Anthony Rizzo, Jazz Chisholm Jr., Carlos Rodon, Anthony Volpe",
+                updated: "12/15/2026"
+            },
+            "coach_melvin": {
+                id: "coach_melvin",
+                type: "Coach",
+                name: "Bob Melvin (Sample)",
+                pos: "Manager • 3x Manager of the Year",
+                team: "San Francisco Giants",
+                s1Label: "Manager Tenure",
+                s1Val: "20+ Seasons",
+                s2Label: "Awards",
+                s2Val: "3x MOY",
+                s3Label: "Postseason Berths",
+                s3Val: "10+",
+                bio: "Respected Major League manager with over two decades of dugout leadership. Renowned for player development and strategic excellence.",
+                photo: "",
+                video: "https://youtube.com",
+                top8: "Matt Chapman, Logan Webb, Jung Hoo Lee, Heliot Ramos, Blake Snell, Patrick Bailey, Mike Yastrzemski, Wilmer Flores",
+                updated: "12/15/2026"
+            }
+        };
+        const existing = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+        // Merge sample coaches
+        localStorage.setItem('coachingbio_saved_cards', JSON.stringify({...existing, ...sampleCoaches}));
+    </script>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedCards = JSON.parse(localStorage.getItem('coachingbio_saved_cards') || '{}');
+            const grid = document.getElementById('directory-grid');
+            
+            // Render any user-created live coach cards
+            Object.keys(savedCards).forEach(key => {
+                const c = savedCards[key];
+                if (c.type === 'Coach' && !key.startsWith('coach_')) {
+                    const cardHtml = `
+                        <div class="col-md-6 col-lg-3 mb-4">
+                            <div class="profile-card border-dodger" style="border-left: 5px solid #10b981;">
+                                <div class="card-header-flex">
+                                    <div class="avatar d-flex align-items-center justify-content-center fs-2 bg-dark border border-secondary" style="width:70px;height:70px;border-radius:50%;">📋</div>
+                                    <div class="profile-info">
+                                        <h3>${c.name}</h3>
+                                        <p>${c.pos}</p>
+                                    </div>
+                                </div>
+                                <span class="tag-team">${c.team} • Live Verified</span>
+                                <a href="card-template.html?id=${key}" class="btn-view" style="background: #10b981;">View Live Profile →</a>
+                            </div>
+                        </div>
+                    `;
+                    grid.innerHTML += cardHtml;
+                }
+            });
+        });
+    </script>
+
 </body>
 </html>
